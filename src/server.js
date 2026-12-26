@@ -49,7 +49,7 @@ function memoryCache() {
 export async function createApp({demo = process.env.DEMO === 'true', persistentDemo = process.env.PERSISTENT_DEMO === 'true', secret = process.env.JWT_SECRET, store, redis: injectedRedis, eventBus, otpDelivery, recognizer} = {}) {
   if (!secret) { if (!demo || persistentDemo) throw Error('JWT_SECRET required'); secret = randomBytes(32).toString('hex'); }
   if ((!demo || persistentDemo) && (secret.length < 32 || /^(replace-with|GENERATED_BY)/.test(secret))) throw Error('JWT_SECRET must be a private random value of at least 32 characters');
-  const uploads = process.env.AUDIO_DIR || join(base, 'tmp-audio'); await mkdir(uploads, {recursive: true});
+  const uploads = process.env.AUDIO_DIR || (process.env.VERCEL ? '/tmp/tmp-audio' : join(base, 'tmp-audio')); await mkdir(uploads, {recursive: true});
   // Recordings are temporary. Remove anything a crash may have left behind.
   for (const f of await readdir(uploads)) { const p = join(uploads, f), st = await stat(p).catch(() => null); if (st?.isFile() && Date.now() - st.mtimeMs > 3600000) await unlink(p).catch(() => {}); }
 
@@ -58,7 +58,7 @@ export async function createApp({demo = process.env.DEMO === 'true', persistentD
   const redis = injectedRedis || (demo && !persistentDemo ? memoryCache() : await connectRedis(process.env.REDIS_URL || 'redis://127.0.0.1:6379'));
   const business = new Business(s, redis), auth = new Auth(s, {demo, secret, delivery: otpDelivery || defaultDelivery()}), bus = eventBus || new Bus(demo), limiter = new Limiter(redis); await bus.connect();
 
-  const app = express(), server = createServer(app), origin = process.env.CORS_ORIGIN || 'http://localhost:3000', publicUrl = (process.env.PUBLIC_URL || origin).replace(/\/$/, ''), https = publicUrl.startsWith('https:');
+  const app = express(), server = createServer(app), vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL, origin = process.env.CORS_ORIGIN || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000'), publicUrl = (process.env.PUBLIC_URL || origin).replace(/\/$/, ''), https = publicUrl.startsWith('https:');
   if (process.env.TRUST_PROXY) app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
   app.disable('x-powered-by');
   app.use(helmet({contentSecurityPolicy: {directives: {defaultSrc: ["'self'"], scriptSrc: ["'self'"], styleSrc: ["'self'"], styleSrcAttr: ["'unsafe-inline'"], connectSrc: ["'self'", origin, origin.replace(/^http/, 'ws')], imgSrc: ["'self'", 'data:', 'blob:'], mediaSrc: ["'self'", 'blob:'], fontSrc: ["'self'"], workerSrc: ["'self'"], objectSrc: ["'none'"], frameAncestors: ["'none'"], upgradeInsecureRequests: https ? [] : null}}, crossOriginEmbedderPolicy: false, strictTransportSecurity: https}));
