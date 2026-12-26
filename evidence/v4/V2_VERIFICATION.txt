@@ -1,0 +1,6 @@
+Awaaz Business v2 verification summary
+- 15 automated Node tests passed: strict schema, all 50 demo text fixtures, Urdu common command rules, low-confidence review, actual non-demo parsing with injected ASR transport, owner/customer API, confirmation, mismatch recovery, invoice selection, amount validation, notifications, broker-disabled fallback, and static UI rendering.
+- 6 isolation checks passed.
+- Browser test: blocked. Chromium launcher exists but the browser executable does not. Browser download was blocked. Cloud browser could not access the local server. No v2 browser completion or screenshots are claimed.
+- Existing real MongoDB integration script was extended; must be run against the user's replica set. The workspace cannot connect to the user's local MongoDB or EC2.
+- Human ASR accuracy, real Kafka/Redis, multilingual audio, security audit, public deployment and external SMS/payments are not verified.

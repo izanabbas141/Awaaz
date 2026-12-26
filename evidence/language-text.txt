@@ -1,0 +1,21 @@
+✔ ur: labelled text commands (144.3834ms)
+✔ pa: labelled text commands (305.1041ms)
+✔ ps: labelled text commands (100.8347ms)
+✔ sd: labelled text commands (98.6543ms)
+✔ skr: labelled text commands (17.4762ms)
+✔ summary (1.5968ms)
+✔ 50 localized non-demo commands take the real direct path with exact slots, never an LLM call (44.2698ms)
+✔ Punjabi/Saraiki Shahmukhi, Devanagari and Gurmukhi commands preserve literal names and digits (6.3812ms)
+✔ explicit last amount corrections take precedence in all five language fixtures (9.1698ms)
+✔ number guard rejects incomplete, ambiguous, extra and negative digits; accepts mixed phone speech (424.1624ms)
+✔ LLM fallback is one localized model request, validates exact phone and amounts (42.6094ms)
+✔ all language speech-over-transport fixtures keep transcript and review without fabricating real ASR evidence (6.2276ms)
+✔ regional route carried through pipeline; a proxy never masquerades as dedicated (1.1565ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1090.7466

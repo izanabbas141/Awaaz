@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph Windows laptop
+    S[START_AWAAZ.bat<br/>supervisor] --> MD[mongod 27018]
+    S --> N[Node.js 3000]
+    S --> T[ssh tunnel]
+  end
+  T -->|port 22, key + passphrase| E
+  subgraph E[EC2 server]
+    R[awaaz-redis 6379]
+    K[awaaz-kafka 29092]
+    W[awaaz-whisper 8000]
+    O[awaaz-ollama 11434]
+  end
+  N --> MD

@@ -1,0 +1,15 @@
+✔ V4 data survives the upgrade unchanged and gains the new fields (3100.9559ms)
+✔ multi-document transaction: a late failure leaves no partial write (1373.1017ms)
+✔ parallel owners selling the last item: exactly one sale commits; numbers stay unique (2646.3952ms)
+✔ aggregations, validators, indexes and tenant guard on the real server (1655.1988ms)
+✔ Kafka outage: records commit, events wait in the outbox and publish once after recovery (1402.2119ms)
+✔ records survive a restart, and a missing database never becomes a silent empty one (6438.2664ms)
+✔ backup is verified, excludes login secrets, restores only into a new database (5972.5651ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25276.5436

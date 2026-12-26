@@ -1,0 +1,33 @@
+{
+ "kind": "real recordings, live speech service",
+ "at": "2026-12-25T19:28:49.274Z",
+ "service": null,
+ "overall": null,
+ "summary": {
+  "ur": {
+   "status": "not evaluated: no recordings",
+   "planned": 31,
+   "recordings": 0
+  },
+  "pa": {
+   "status": "not evaluated: no recordings",
+   "planned": 30,
+   "recordings": 0
+  },
+  "ps": {
+   "status": "not evaluated: no recordings",
+   "planned": 30,
+   "recordings": 0
+  },
+  "sd": {
+   "status": "not evaluated: no recordings",
+   "planned": 30,
+   "recordings": 0
+  },
+  "skr": {
+   "status": "not evaluated: no recordings",
+   "planned": 30,
+   "recordings": 0
+  }
+ }
+}

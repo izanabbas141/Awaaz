@@ -1,0 +1,78 @@
+services:
+  mongo:
+    image: mongo:7.0
+    command: ["mongod","--replSet","rs0","--bind_ip_all","--wiredTigerCacheSizeGB","0.25"]
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD-SHELL","mongosh --quiet --eval 'try { if (db.hello().isWritablePrimary) { print(\"READY\") } else { try { rs.initiate({_id:\"rs0\",members:[{_id:0,host:\"mongo:27017\"}]}) } catch(e) {} } } catch(e) {}' | grep -q READY"]
+      interval: 5s
+      timeout: 10s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server","--maxmemory","64mb","--maxmemory-policy","allkeys-lru"]
+  kafka:
+    image: apache/kafka:3.9.1
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_HEAP_OPTS: "-Xms256m -Xmx384m"
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+    healthcheck:
+      test: ["CMD-SHELL","/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 20
+    volumes: ["kafka_data:/tmp/kraft-combined-logs"]
+  asr:
+    build: ./ai
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_THREADS: "2"
+      WHISPER_BEAM: "3"
+      WHISPER_PRELOAD: "1"
+      WHISPER_SARAIKI_PROXY: "pa"
+    volumes: ["asr_models:/root/.cache/huggingface", "regional_models:/models:ro"]
+  ollama:
+    image: ollama/ollama:0.6.8
+    environment:
+      OLLAMA_NUM_PARALLEL: "1"
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "2m"
+      OLLAMA_CONTEXT_LENGTH: "3072"
+    volumes: ["ollama_models:/root/.ollama"]
+  model-init:
+    image: ollama/ollama:0.6.8
+    environment: {OLLAMA_HOST: "http://ollama:11434"}
+    entrypoint: ["/bin/sh","-c","until ollama list; do sleep 3; done; ollama pull ${OLLAMA_MODEL:-qwen3:4b-instruct-2507-q4_K_M}"]
+    depends_on: [ollama]
+  app:
+    build: .
+    env_file: .env
+    environment: {HOST: 0.0.0.0}
+    ports: ["127.0.0.1:3000:3000"]
+    depends_on:
+      mongo: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+      redis: {condition: service_started}
+      asr: {condition: service_started}
+      model-init: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://localhost:3000/api/health').then(r=>{if(!r.ok)process.exit(1)})"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  mongo_data:
+  kafka_data:
+  asr_models:
+  regional_models:
+  ollama_models:

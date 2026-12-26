@@ -1,0 +1,1274 @@
+{
+ "info": {
+  "name": "Awaaz Business V5",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "variable": [
+  {
+   "key": "base",
+   "value": "http://localhost:3000/api"
+  },
+  {
+   "key": "token",
+   "value": ""
+  },
+  {
+   "key": "customerToken",
+   "value": ""
+  },
+  {
+   "key": "refresh",
+   "value": ""
+  },
+  {
+   "key": "id",
+   "value": ""
+  },
+  {
+   "key": "customerId",
+   "value": ""
+  },
+  {
+   "key": "businessId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "open",
+   "item": [
+    {
+     "name": "Send a login code",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/auth/request",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"phone\": \"03001234567\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Exchange the code for tokens",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/auth/verify",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"phone\": \"03001234567\",\n \"code\": \"000000\",\n \"role\": \"owner\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Rotate the refresh token",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/auth/refresh",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"refresh\": \"{{refresh}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "End the session.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/auth/logout",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"refresh\": \"{{refresh}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "State of the app and of every connected service.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/health"
+     }
+    },
+    {
+     "name": "Shared invoice by secret link.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/public/invoice/{{token}}"
+     }
+    },
+    {
+     "name": "Shared invoice PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "noauth"
+      },
+      "url": "{{base}}/public/invoice/{{token}}/pdf"
+     }
+    }
+   ]
+  },
+  {
+   "name": "any",
+   "item": [
+    {
+     "name": "Signed-in person and business.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/me"
+     }
+    },
+    {
+     "name": "Save the interface language.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/me/language",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"language\": \"ur\"\n}"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "owner",
+   "item": [
+    {
+     "name": "Complete the business setup.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/onboard",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"name\": \"Karim Store\",\n \"language\": \"ur\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Recognise a spoken name",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/onboard/preview",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "audio",
+         "type": "file",
+         "src": ""
+        },
+        {
+         "key": "language",
+         "value": "ur",
+         "type": "text"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Supported speech languages.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/catalogue"
+     }
+    },
+    {
+     "name": "Example sentences in each language.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/samples"
+     }
+    },
+    {
+     "name": "Start a voice command (up to 30 seconds, 5 MB)",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/audio",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "audio",
+         "type": "file",
+         "src": ""
+        },
+        {
+         "key": "language",
+         "value": "ur",
+         "type": "text"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "name": "Start a typed command.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/text",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"text\": \"علی نے 2000 روپے دیے\",\n \"language\": \"ur\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Same as text; available only in demo mode.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/mock",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"text\": \"علی نے 2000 روپے دیے\",\n \"language\": \"ur\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Prepare one to five actions from a form",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/manual",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"language\": \"ur\",\n \"actions\": [\n  {\n   \"type\": \"invoice.create\",\n   \"customer\": \"Ali\",\n   \"items\": [\n    {\n     \"name\": \"Tea\",\n     \"quantity\": 2,\n     \"price\": 500\n    }\n   ],\n   \"discount\": 100\n  }\n ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Read one command.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/{{id}}"
+     }
+    },
+    {
+     "name": "Correct the actions before confirming.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/{{id}}/revise",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"language\": \"ur\",\n \"actions\": [\n  {\n   \"type\": \"invoice.create\",\n   \"customer\": \"Ali\",\n   \"items\": [\n    {\n     \"name\": \"Tea\",\n     \"quantity\": 2,\n     \"price\": 500\n    }\n   ],\n   \"discount\": 100\n  }\n ]\n}"
+      }
+     }
+    },
+    {
+     "name": "Choose the customer when a name matches several people.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/{{id}}/choose",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"index\": 0,\n \"customerId\": \"{{customerId}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Choose which open invoice a payment belongs to.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/{{id}}/choose-invoice",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"index\": 0,\n \"number\": \"INV-1\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Confirm (runs one transaction) or cancel.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands/{{id}}/decision",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"decision\": \"confirm\"\n}"
+      }
+     }
+    },
+    {
+     "name": "List customers",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customers"
+     }
+    },
+    {
+     "name": "List invoices",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/invoices"
+     }
+    },
+    {
+     "name": "List payments",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/payments"
+     }
+    },
+    {
+     "name": "List stock",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/stock"
+     }
+    },
+    {
+     "name": "List suppliers",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/suppliers"
+     }
+    },
+    {
+     "name": "List purchases",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/purchases"
+     }
+    },
+    {
+     "name": "List supplierPayments",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/supplierPayments"
+     }
+    },
+    {
+     "name": "List expenses",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/expenses"
+     }
+    },
+    {
+     "name": "List discounts",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/discounts"
+     }
+    },
+    {
+     "name": "List reminders",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/reminders"
+     }
+    },
+    {
+     "name": "List commands",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/commands"
+     }
+    },
+    {
+     "name": "List inventoryMovements",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/inventoryMovements"
+     }
+    },
+    {
+     "name": "List auditLogs",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/auditLogs"
+     }
+    },
+    {
+     "name": "Dashboard figures for the current month, cached for a short time.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/dashboard"
+     }
+    },
+    {
+     "name": "Figures, trend and insights for a period.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/analytics"
+     }
+    },
+    {
+     "name": "Compact state used by V4 clients.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/owner/state"
+     }
+    },
+    {
+     "name": "Open customer and supplier balances.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/balances"
+     }
+    },
+    {
+     "name": "Search customers, invoices, products and suppliers (q).",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/search"
+     }
+    },
+    {
+     "name": "Customer statement with running balance.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customers/{{id}}/ledger"
+     }
+    },
+    {
+     "name": "Customer statement as PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customers/{{id}}/statement.pdf"
+     }
+    },
+    {
+     "name": "Supplier statement.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/suppliers/{{id}}/ledger"
+     }
+    },
+    {
+     "name": "Invoice with payments and QR code when shared.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/invoices/{{id}}"
+     }
+    },
+    {
+     "name": "Create an expiring secret link.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/invoices/{{id}}/share",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     }
+    },
+    {
+     "name": "Revoke the link immediately.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/invoices/{{id}}/unshare",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     }
+    },
+    {
+     "name": "Invoice PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/invoices/{{id}}/pdf"
+     }
+    },
+    {
+     "name": "Payment receipt PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/payments/{{id}}/pdf"
+     }
+    },
+    {
+     "name": "Download records as pdf or xlsx.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/export/{{kind}}.{{format}}"
+     }
+    },
+    {
+     "name": "Download this business as JSON.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/backup"
+     }
+    },
+    {
+     "name": "Notification centre: low stock, overdue bills, reminders.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/alerts"
+     }
+    },
+    {
+     "name": "Mark alerts as read.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/alerts/read",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     }
+    },
+    {
+     "name": "Business profile and settings.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/business"
+     }
+    },
+    {
+     "name": "Update profile or settings.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/business",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"settings\": {\n  \"taxRate\": 0\n }\n}"
+      }
+     }
+    },
+    {
+     "name": "Set a PNG or JPEG logo (data URL) or null.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/business/logo",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"logo\": null\n}"
+      }
+     }
+    },
+    {
+     "name": "Add another business to the same phone.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/business/new",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"name\": \"Second Shop\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Switch to another of your businesses.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/business/switch",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"id\": \"{{businessId}}\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Local language model rewrites verified figures as a short summary.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/insights/ai",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{\n \"language\": \"ur\",\n \"period\": \"month\"\n}"
+      }
+     }
+    },
+    {
+     "name": "Service monitoring.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{token}}"
+        }
+       ]
+      },
+      "url": "{{base}}/services"
+     }
+    }
+   ]
+  },
+  {
+   "name": "customer",
+   "item": [
+    {
+     "name": "Bills, payments and notices from every shop that has this phone number",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{customerToken}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customer"
+     }
+    },
+    {
+     "name": "Mark notices as read.",
+     "request": {
+      "method": "POST",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{customerToken}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customer/read",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "body": {
+       "mode": "raw",
+       "raw": "{}"
+      }
+     }
+    },
+    {
+     "name": "Own invoice PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{customerToken}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customer/invoices/{{id}}/pdf"
+     }
+    },
+    {
+     "name": "Own receipt PDF.",
+     "request": {
+      "method": "GET",
+      "auth": {
+       "type": "bearer",
+       "bearer": [
+        {
+         "key": "token",
+         "value": "{{customerToken}}"
+        }
+       ]
+      },
+      "url": "{{base}}/customer/payments/{{id}}/pdf"
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+Awaaz Business 4.0.0 — verification
+Node automated suite: 23 passed, 0 failed (text, API, simulated ASR boundary, UI rendering).
+Tenant isolation script: six checks passed.
+Python regional routing service: 3 passed, 0 failed (mock ASR/decoder, dedicated/proxy/strict routes and single active model).
+Python compilation and shell syntax: passed.
+No actual AWS session, Docker build, downloaded checkpoints or live speech recordings were accessible during this release preparation.
+Model availability and conversion must be verified on the user's EC2 instance. No live accuracy, WER or processing latency is claimed.

@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\e2e\app.spec.js:14:1 › shop and customer stay in step: 5000 - 500 = 4500, 2000 paid, 2500 left (5.7s)
+  ok 2 tests\e2e\app.spec.js:24:1 › every page opens in all six languages with the right direction, and the choice is remembered (6.6s)
+  ok 3 tests\e2e\app.spec.js:32:1 › an unclear amount is asked for, corrected by hand and then saved (8.6s)
+  ok 4 tests\e2e\app.spec.js:38:1 › cancel saves nothing; a share link opens publicly until it is revoked; PDF downloads (6.9s)
+  ok 5 tests\e2e\app.spec.js:44:1 › offline drafts wait for a person after reconnecting (5.0s)
+
+  5 passed (39.7s)

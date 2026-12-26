@@ -1,0 +1,12 @@
+node_modules
+.env*
+ai
+docs
+evidence
+tests
+tmp-audio
+test-results
+playwright-report
+*.bat
+.git
+.github

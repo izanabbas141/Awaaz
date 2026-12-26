@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!Dockerfile.converter
+!requirements.txt
+!server.py
+!model_profiles.json
+!model_registry.py
+!prepare_models.py

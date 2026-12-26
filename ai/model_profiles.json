@@ -1,0 +1,7 @@
+{
+  "ur": {"name":"Urdu","repo":"khawajaaliarshad/whisper-small-urdu","token":"ur","license":"Apache-2.0","gated":false},
+  "pa": {"name":"Punjabi (Shahmukhi)","repo":"Ghost3454/translynx-pakistani-punjabi-whisper-small","token":"ur","license":"Apache-2.0","gated":false},
+  "ps": {"name":"Pashto","repo":"mibarhim/whisper-small-pashto","token":"ps","license":"Apache-2.0","gated":false},
+  "sd": {"name":"Sindhi","repo":"dvm14/whisper-small-sindhi","token":"sd","license":"Apache-2.0","gated":false},
+  "skr": {"name":"Saraiki","repo":"themohal/saraiki-whisper-small","token":"ur","license":"CC-BY-NC-4.0","gated":true,"credit":"Muhammad Farjad Ali Raza"}
+}

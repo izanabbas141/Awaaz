@@ -1,0 +1,17 @@
+node_modules/
+public/
+.env
+.env.local
+.env.*.private
+tmp-audio/
+ai/recordings/
+ai/models/
+playwright-report/
+test-results/
+__pycache__/
+*.log
+*.pem
+*.key
+*.bak
+*.backup
+release/

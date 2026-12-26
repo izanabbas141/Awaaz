@@ -1,0 +1,32 @@
+/**
+ * Latency on a real, disposable MongoDB replica set (never your own data) with a realistic amount of records.
+ * Only what is listed is measured. Voice needs the live speech service: use "npm run evaluate" for that.
+ */
+import {cpus, tmpdir, totalmem} from 'node:os';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {randomBytes} from 'node:crypto';
+import {MongoClient} from 'mongodb';
+import {io} from 'socket.io-client';
+import {root, tempMongo} from './lib.js';
+import {percentile} from '../ai/metrics.js';
+import {act, headers, login, setup} from '../tests/helpers.js';
+import {Store} from '../src/store.js';
+import {interpretRules} from '../src/ai.js';
+import {cases} from '../tests/language/cases.js';
+import {addDays, datePK} from '../src/time.js';
+const print = console.log; console.log = () => {}; const dir = mkdtempSync(join(tmpdir(), 'awaaz-bench-')), db = await tempMongo(dir, 27030), stats = v => ({samples: v.length, p50Ms: +percentile(v, .5).toFixed(1), p95Ms: +percentile(v, .95).toFixed(1), maxMs: +Math.max(...v).toFixed(1)}), result = {scope: 'Real MongoDB replica set on this computer; in-process cache and event bus; no network, Redis, Kafka, speech or language model', machine: {cpu: cpus()[0].model.trim(), memoryGB: Math.round(totalmem() / 2 ** 30), node: process.version}, at: new Date().toISOString()};
+const time = async f => { const s = performance.now(); await f(); return performance.now() - s; };
+try {
+  const a = await setup({store: new Store({demo: false, mongoUrl: db.uri, database: 'bench'}), secret: randomBytes(32).toString('hex')}), t = await login(a.http, '03008880001'), tenantId = a.auth.decode(t.access).tenantId, h = headers(t); await act(a, t, [{type: 'customer.add', name: 'علی', phone: '03018880001'}, {type: 'product.save', name: 'چائے', price: 400, purchasePrice: 300, quantity: 90000}]);
+  const c = new MongoClient(db.uri); await c.connect(); const d = c.db('bench'), today = datePK(), N = 10000, at = new Date().toISOString(); await d.collection('customers').insertMany(Array.from({length: 499}, (_, i) => ({id: 'bc' + i, tenantId, name: 'گاہک ' + i, phone: '0302' + String(i).padStart(7, '0'), createdAt: at}))); const inv = Array.from({length: N}, (_, i) => { const total = 400 * (1 + i % 9), paid = i % 3 ? total : 0; return {id: 'bi' + i, tenantId, number: 'INV-B' + i, customerId: 'bc' + i % 499, customerName: 'گاہک ' + i % 499, items: [{name: 'چائے', quantity: 1 + i % 9, price: 400, cost: 300}], subtotal: total, total, paid, discount: 0, status: paid ? 'paid' : 'unpaid', day: addDays(today, -(i % 365)), createdAt: at}; }); await d.collection('invoices').insertMany(inv); await d.collection('payments').insertMany(inv.filter(i => i.paid).map((i, n) => ({id: 'bp' + n, tenantId, customerId: i.customerId, customerName: i.customerName, number: i.number, invoiceId: i.id, amount: i.paid, day: i.day, createdAt: at}))); await c.close(); result.records = {customers: 500, invoices: N, payments: inv.filter(i => i.paid).length};
+  const parse = []; for (const x of cases) parse.push(await time(() => interpretRules(x.text, x.lang))); result.interpretRulesOnly = stats(parse);
+  const get = async p => { const r = await a.http.get('/api' + p).set(h); if (r.status !== 200) throw Error(p + ' ' + r.status); }, cold = [], warm = []; for (let i = 0; i < 20; i++) { await a.business.invalidate(tenantId); cold.push(await time(() => get('/dashboard'))); for (let j = 0; j < 5; j++) warm.push(await time(() => get('/dashboard'))); } result.dashboardUncached = stats(cold); result.dashboardCached = stats(warm);
+  const month = []; for (let i = 0; i < 20; i++) month.push(await time(() => get('/invoices?page=1&limit=25'))); result.invoiceListPage = stats(month);
+  const text = []; for (let i = 0; i < 40; i++) text.push(await time(async () => { const r = await a.http.post('/api/commands/text').set(h).send({text: 'علی کو چائے کا ' + (400 + i) + ' روپے کا بل بھیجیں', language: 'ur'}); for (;;) { const x = (await a.http.get('/api/commands/' + r.body.id).set(h)).body; if (x.status === 'ready') return; if (x.status === 'failed') throw Error(x.error); } })); result.typedCommandToReview = stats(text);
+  const manual = await a.http.post('/api/commands/manual').set(h).send({language: 'ur', actions: [{type: 'invoice.create', customer: '03018880001', items: [{name: 'چائے', quantity: 1, price: 400}]}]}); if (manual.body.status !== 'ready') throw Error('setup'); await a.http.post('/api/commands/' + manual.body.id + '/decision').set(h).send({decision: 'confirm'});
+  await new Promise(r => a.server.listen(0, '127.0.0.1', r)); const cust = await login(a.http, '03018880001', 'customer'), socket = io('http://127.0.0.1:' + a.server.address().port, {auth: {token: cust.access}, transports: ['websocket']}); let heard = () => {}; socket.onAny(() => heard()); await new Promise((r, x) => { socket.on('connect', r); socket.on('connect_error', x); });
+  const sync = [], save = []; for (let i = 0; i < 20; i++) { const m = await a.http.post('/api/commands/manual').set(h).send({language: 'ur', actions: [{type: 'invoice.create', customer: '03018880001', items: [{name: 'چائے', quantity: 1, price: 400}]}]}), s = performance.now(), got = new Promise((r, x) => { heard = r; setTimeout(() => x(Error('no live update')), 5000).unref(); }); const z = await a.http.post('/api/commands/' + m.body.id + '/decision').set(h).send({decision: 'confirm'}); if (z.status !== 202) throw Error('confirm'); save.push(performance.now() - s); await got; sync.push(performance.now() - s); await new Promise(r => setTimeout(r, 30)); } result.confirmTransaction = stats(save); result.confirmToCustomerEvent = stats(sync); socket.close(); await a.close();
+  result.targets = {typedCommandUnder300ms: result.typedCommandToReview.p95Ms < 300, cachedDashboardUnder500ms: result.dashboardCached.p95Ms < 500, customerSyncUnder2s: result.confirmToCustomerEvent.p95Ms < 2000, voiceUnder5s: 'not measured: needs the live speech service'};
+  mkdirSync(join(root, 'evidence'), {recursive: true}); writeFileSync(join(root, 'evidence', 'performance.json'), JSON.stringify(result, null, 1)); print(JSON.stringify(result, null, 1));
+} catch (e) { print('Benchmark failed: ' + e.stack); process.exitCode = 1; } finally { await db.stop(); rmSync(dir, {recursive: true, force: true, maxRetries: 10, retryDelay: 500}); } process.exit();

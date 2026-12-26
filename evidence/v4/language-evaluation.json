@@ -1,0 +1,566 @@
+{
+  "summary": [
+    {
+      "language": "ur",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null
+    },
+    {
+      "language": "pa",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null
+    },
+    {
+      "language": "ps",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null
+    },
+    {
+      "language": "sd",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null
+    },
+    {
+      "language": "skr",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null
+    }
+  ],
+  "results": [
+    {
+      "language": "ur",
+      "id": "customer",
+      "reference": "احمد کو گاہک بنائیں، فون 03001234567",
+      "expected": "customer.add",
+      "file": "recordings/ur/customer.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "invoice",
+      "reference": "احمد کو سلائی مشین کا 12000 روپے کا بل بھیجیں",
+      "expected": "invoice.create",
+      "file": "recordings/ur/invoice.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "payment",
+      "reference": "احمد نے 2000 روپے دے دیے",
+      "expected": "payment.record",
+      "file": "recordings/ur/payment.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "stock",
+      "reference": "چائے کے 50 پیکٹ 400 روپے فی پیکٹ شامل کریں",
+      "expected": "stock.update",
+      "file": "recordings/ur/stock.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "reminder",
+      "reference": "احمد کو بقایا رقم کی یاد دہانی بھیجیں",
+      "expected": "reminder.send",
+      "file": "recordings/ur/reminder.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "sales",
+      "reference": "آج کتنی فروخت ہوئی؟",
+      "expected": "report.sales",
+      "file": "recordings/ur/sales.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "dues",
+      "reference": "کس کے پیسے باقی ہیں؟",
+      "expected": "report.dues",
+      "file": "recordings/ur/dues.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "discount",
+      "reference": "احمد کے بل میں 500 روپے رعایت دیں",
+      "expected": "invoice.discount",
+      "file": "recordings/ur/discount.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "best",
+      "reference": "اس ماہ میرا بہترین گاہک کون ہے؟",
+      "expected": "report.best",
+      "file": "recordings/ur/best.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "multi",
+      "reference": "احمد کو 500 رعایت دیں اور آج کی فروخت بتائیں",
+      "expected": "invoice.discount+report.sales",
+      "file": "recordings/ur/multi.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "repair",
+      "reference": "احمد کو قلم کا 900 کا بل بھیجیں، نہیں 800 کر دیں",
+      "expected": "invoice.create",
+      "amount": 800,
+      "file": "recordings/ur/repair.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "unrelated",
+      "reference": "مجھے موسم کا حال بتائیں",
+      "expected": "reject",
+      "file": "recordings/ur/unrelated.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ur",
+      "id": "missing",
+      "reference": "احمد کے لیے بل بنائیں",
+      "expected": "reject",
+      "file": "recordings/ur/missing.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "customer",
+      "reference": "احمد نوں گاہک بناؤ، فون 03001234567",
+      "expected": "customer.add",
+      "file": "recordings/pa/customer.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "invoice",
+      "reference": "احمد نوں سلائی مشین دا 12000 روپے دا بل بھیجو",
+      "expected": "invoice.create",
+      "file": "recordings/pa/invoice.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "payment",
+      "reference": "احمد نے 2000 روپے دے دتے",
+      "expected": "payment.record",
+      "file": "recordings/pa/payment.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "stock",
+      "reference": "چاہ دے 50 پیکٹ 400 روپے فی پیکٹ پاؤ",
+      "expected": "stock.update",
+      "file": "recordings/pa/stock.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "reminder",
+      "reference": "احمد نوں بقایا دی یاد دہانی بھیجو",
+      "expected": "reminder.send",
+      "file": "recordings/pa/reminder.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "sales",
+      "reference": "اج کنی وکری ہوئی؟",
+      "expected": "report.sales",
+      "file": "recordings/pa/sales.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "dues",
+      "reference": "کس دے پیسے باقی نیں؟",
+      "expected": "report.dues",
+      "file": "recordings/pa/dues.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "discount",
+      "reference": "احمد دے بل وچ 500 روپے رعایت دیو",
+      "expected": "invoice.discount",
+      "file": "recordings/pa/discount.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "best",
+      "reference": "ایس مہینے میرا چنگا گاہک کون اے؟",
+      "expected": "report.best",
+      "file": "recordings/pa/best.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "multi",
+      "reference": "احمد نوں 500 رعایت دیو تے اج دی وکری دسو",
+      "expected": "invoice.discount+report.sales",
+      "file": "recordings/pa/multi.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "repair",
+      "reference": "احمد نوں قلم دا 900 دا بل بھیجو، نئیں 800 کر دیو",
+      "expected": "invoice.create",
+      "amount": 800,
+      "file": "recordings/pa/repair.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "unrelated",
+      "reference": "مینوں موسم دا حال دسو",
+      "expected": "reject",
+      "file": "recordings/pa/unrelated.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "pa",
+      "id": "missing",
+      "reference": "احمد دا بل بناؤ",
+      "expected": "reject",
+      "file": "recordings/pa/missing.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "customer",
+      "reference": "احمد پېرودونکی اضافه کړه، شمېره 03001234567",
+      "expected": "customer.add",
+      "file": "recordings/ps/customer.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "invoice",
+      "reference": "احمد ته د ګنډلو ماشین 12000 روپۍ بل ولېږه",
+      "expected": "invoice.create",
+      "file": "recordings/ps/invoice.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "payment",
+      "reference": "احمد 2000 روپۍ ورکړې",
+      "expected": "payment.record",
+      "file": "recordings/ps/payment.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "stock",
+      "reference": "50 چای پاکټونه هر یو 400 روپۍ اضافه کړه",
+      "expected": "stock.update",
+      "file": "recordings/ps/stock.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "reminder",
+      "reference": "احمد ته د پور یادونه ولېږه",
+      "expected": "reminder.send",
+      "file": "recordings/ps/reminder.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "sales",
+      "reference": "نن څومره خرڅلاو وشو؟",
+      "expected": "report.sales",
+      "file": "recordings/ps/sales.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "dues",
+      "reference": "څوک پوروړی دی؟",
+      "expected": "report.dues",
+      "file": "recordings/ps/dues.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "discount",
+      "reference": "د احمد بل ته 500 روپۍ تخفیف ورکړه",
+      "expected": "invoice.discount",
+      "file": "recordings/ps/discount.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "best",
+      "reference": "دا میاشت زما غوره پېرودونکی څوک دی؟",
+      "expected": "report.best",
+      "file": "recordings/ps/best.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "multi",
+      "reference": "احمد ته 500 تخفیف ورکړه او نن خرڅلاو ووایه",
+      "expected": "invoice.discount+report.sales",
+      "file": "recordings/ps/multi.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "repair",
+      "reference": "احمد ته د قلم 900 روپۍ بل ولېږه، نه 800 یې کړه",
+      "expected": "invoice.create",
+      "amount": 800,
+      "file": "recordings/ps/repair.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "unrelated",
+      "reference": "ماته د هوا حال ووایه",
+      "expected": "reject",
+      "file": "recordings/ps/unrelated.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "ps",
+      "id": "missing",
+      "reference": "احمد ته بل جوړ کړه",
+      "expected": "reject",
+      "file": "recordings/ps/missing.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "customer",
+      "reference": "احمد گراهڪ شامل ڪريو، فون 03001234567",
+      "expected": "customer.add",
+      "file": "recordings/sd/customer.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "invoice",
+      "reference": "احمد کي سلائي مشين جو 12000 روپين جو بل موڪليو",
+      "expected": "invoice.create",
+      "file": "recordings/sd/invoice.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "payment",
+      "reference": "احمد 2000 روپيا ادا ڪيا",
+      "expected": "payment.record",
+      "file": "recordings/sd/payment.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "stock",
+      "reference": "چانهه جا 50 پيڪٽ 400 روپيا في پيڪٽ شامل ڪريو",
+      "expected": "stock.update",
+      "file": "recordings/sd/stock.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "reminder",
+      "reference": "احمد کي رهيل رقم ياد ڏياريو",
+      "expected": "reminder.send",
+      "file": "recordings/sd/reminder.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "sales",
+      "reference": "اڄ ڪيترو وڪرو ٿيو؟",
+      "expected": "report.sales",
+      "file": "recordings/sd/sales.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "dues",
+      "reference": "ڪنهن تي رقم رهيل آهي؟",
+      "expected": "report.dues",
+      "file": "recordings/sd/dues.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "discount",
+      "reference": "احمد جي بل ۾ 500 روپيا رعايت ڏيو",
+      "expected": "invoice.discount",
+      "file": "recordings/sd/discount.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "best",
+      "reference": "هن مهيني منهنجو بهترين گراهڪ ڪير آهي؟",
+      "expected": "report.best",
+      "file": "recordings/sd/best.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "multi",
+      "reference": "احمد کي 500 رعايت ڏيو ۽ اڄ جو وڪرو ٻڌايو",
+      "expected": "invoice.discount+report.sales",
+      "file": "recordings/sd/multi.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "repair",
+      "reference": "احمد کي قلم جو 900 بل موڪليو، نه 800 ڪريو",
+      "expected": "invoice.create",
+      "amount": 800,
+      "file": "recordings/sd/repair.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "unrelated",
+      "reference": "مون کي موسم جو حال ٻڌايو",
+      "expected": "reject",
+      "file": "recordings/sd/unrelated.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "sd",
+      "id": "missing",
+      "reference": "احمد لاءِ بل ٺاهيو",
+      "expected": "reject",
+      "file": "recordings/sd/missing.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "customer",
+      "reference": "احمد کوں گاہک بناؤ، فون 03001234567",
+      "expected": "customer.add",
+      "file": "recordings/skr/customer.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "invoice",
+      "reference": "احمد کوں سلائی مشین دا 12000 روپے دا بل گھلو",
+      "expected": "invoice.create",
+      "file": "recordings/skr/invoice.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "payment",
+      "reference": "احمد 2000 روپے ݙتے",
+      "expected": "payment.record",
+      "file": "recordings/skr/payment.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "stock",
+      "reference": "چاہ دے 50 پیکٹ 400 روپے فی پیکٹ شامل کرو",
+      "expected": "stock.update",
+      "file": "recordings/skr/stock.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "reminder",
+      "reference": "احمد کوں بقایا دی یاد دہانی گھلو",
+      "expected": "reminder.send",
+      "file": "recordings/skr/reminder.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "sales",
+      "reference": "اڄ کنی وکری ہوئی؟",
+      "expected": "report.sales",
+      "file": "recordings/skr/sales.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "dues",
+      "reference": "کیں دے پیسے باقی ہن؟",
+      "expected": "report.dues",
+      "file": "recordings/skr/dues.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "discount",
+      "reference": "احمد دے بل وچ 500 روپے رعایت ݙیو",
+      "expected": "invoice.discount",
+      "file": "recordings/skr/discount.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "best",
+      "reference": "ایں مہینے میݙا چنگا گاہک کون ہے؟",
+      "expected": "report.best",
+      "file": "recordings/skr/best.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "multi",
+      "reference": "احمد کوں 500 رعایت ݙیو تے اڄ دی وکری ݙسو",
+      "expected": "invoice.discount+report.sales",
+      "file": "recordings/skr/multi.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "repair",
+      "reference": "احمد کوں قلم دا 900 دا بل گھلو، نئیں 800 کر ݙیو",
+      "expected": "invoice.create",
+      "amount": 800,
+      "file": "recordings/skr/repair.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "unrelated",
+      "reference": "میکوں موسم دا حال ݙسو",
+      "expected": "reject",
+      "file": "recordings/skr/unrelated.webm",
+      "status": "not_recorded"
+    },
+    {
+      "language": "skr",
+      "id": "missing",
+      "reference": "احمد کیتے بل بݨاؤ",
+      "expected": "reject",
+      "file": "recordings/skr/missing.webm",
+      "status": "not_recorded"
+    }
+  ]
+}

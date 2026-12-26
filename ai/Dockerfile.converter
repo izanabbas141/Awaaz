@@ -1,0 +1,8 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV HF_HOME=/tmp/hf-cache HF_HUB_DISABLE_XET=1 HF_HUB_DISABLE_IMPLICIT_TOKEN=1 OMP_NUM_THREADS=2
+RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+RUN pip install --no-cache-dir transformers==4.57.3 ctranslate2==4.6.0 safetensors==0.5.3 huggingface-hub==0.36.0
+RUN pip install --no-cache-dir "protobuf>=4.25,<6" sentencepiece==0.2.1
+COPY prepare_models.py model_registry.py model_profiles.json ./
+ENTRYPOINT ["python","prepare_models.py"]

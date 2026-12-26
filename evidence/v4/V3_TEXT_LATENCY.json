@@ -1,0 +1,35 @@
+{
+  "scope": "warm deterministic text parsing only, not microphone, ASR, LLM, network or database",
+  "measurements": [
+    {
+      "language": "ur",
+      "commands": 200,
+      "p50Ms": 0.113,
+      "p95Ms": 1.437
+    },
+    {
+      "language": "pa",
+      "commands": 200,
+      "p50Ms": 0.024,
+      "p95Ms": 0.412
+    },
+    {
+      "language": "ps",
+      "commands": 200,
+      "p50Ms": 0.023,
+      "p95Ms": 0.112
+    },
+    {
+      "language": "sd",
+      "commands": 200,
+      "p50Ms": 0.019,
+      "p95Ms": 0.157
+    },
+    {
+      "language": "skr",
+      "commands": 200,
+      "p50Ms": 0.018,
+      "p95Ms": 0.315
+    }
+  ]
+}

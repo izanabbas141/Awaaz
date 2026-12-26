@@ -1,0 +1,11 @@
+flowchart LR
+  T[(Transaction<br/>command + outbox)] --> F[Outbox publisher<br/>every 10 s and after commit]
+  F --> CC[[command.confirmed]]
+  F --> D[[business.domain]]
+  F --> X[[customer.created, invoice.created,<br/>payment.recorded, discount.applied,<br/>inventory.updated, reminder.created,<br/>notification.requested]]
+  V[[voice.command.received]] --> G1[pipeline-v1]
+  G1 --> I[[command.interpreted]] --> G2[status-v1]
+  CC --> G3[executor-v1<br/>recovery]
+  D --> G4[notification-v1<br/>cache, live events]
+  V & I & CC & D & X --> G5[audit-v1]
+  G1 & G2 & G3 & G4 & G5 -.->|3 attempts, backoff| DL[[business.dead-letter]]

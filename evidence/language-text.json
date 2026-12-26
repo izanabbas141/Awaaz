@@ -1,0 +1,27 @@
+{
+ "kind": "automated text cases (no audio, no live model)",
+ "total": 540,
+ "languages": {
+  "ur": {
+   "cases": 116,
+   "passed": 116
+  },
+  "pa": {
+   "cases": 106,
+   "passed": 106
+  },
+  "ps": {
+   "cases": 106,
+   "passed": 106
+  },
+  "sd": {
+   "cases": 106,
+   "passed": 106
+  },
+  "skr": {
+   "cases": 106,
+   "passed": 106
+  }
+ },
+ "at": "2026-12-25T20:03:32.893Z"
+}

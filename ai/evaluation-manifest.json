@@ -1,0 +1,2032 @@
+[
+ {
+  "language": "ur",
+  "id": "v5-01",
+  "reference": "علی کو گاہک بنائیں، فون 03001234567",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "علی",
+    "phone": "03001234567"
+   }
+  ],
+  "file": "recordings/ur/v5-01.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-02",
+  "reference": "احمد خان کو نیا گاہک شامل کرو، اس کا نمبر 03125556677 ہے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "احمد خان",
+    "phone": "03125556677"
+   }
+  ],
+  "file": "recordings/ur/v5-02.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-03",
+  "reference": "محمد عثمان کا نمبر ۰۳۳۳۱۱۱۲۲۲۳ ہے، گاہک بنا دو",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "محمد عثمان",
+    "phone": "03331112223"
+   }
+  ],
+  "file": "recordings/ur/v5-03.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-04",
+  "reference": "فاطمہ کو چائے کا 12000 روپے کا بل بھیجیں",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "فاطمہ",
+    "items": [
+     {
+      "name": "چائے",
+      "quantity": 1,
+      "price": 12000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ur/v5-04.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-05",
+  "reference": "زینب بی بی کا 300 کا بل بناؤ",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "زینب بی بی",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 300
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ur/v5-05.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-06",
+  "reference": "بلال کو سلائی مشین کا ۴۵۰۰۰ روپے کا بل بھیج دیں",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "سلائی مشین",
+      "quantity": 1,
+      "price": 45000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ur/v5-06.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-07",
+  "reference": "علی نے 2000 روپے دے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/ur/v5-07.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-08",
+  "reference": "احمد خان سے 5000 روپے وصول ہوئے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "احمد خان",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/ur/v5-08.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-09",
+  "reference": "محمد عثمان نے ۷۵۰ روپے ادا کیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "محمد عثمان",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/ur/v5-09.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-10",
+  "reference": "فاطمہ کے بل میں 12000 روپے رعایت دیں",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "فاطمہ",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/ur/v5-10.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-11",
+  "reference": "زینب بی بی کو 300 ڈسکاؤنٹ دو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "زینب بی بی",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/ur/v5-11.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-12",
+  "reference": "بلال کا 9000 کا بل بناؤ اور اس کو 8000 ڈسکاؤنٹ دو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 9000
+     }
+    ]
+   },
+   {
+    "type": "invoice.discount",
+    "customer": "بلال",
+    "amount": 8000
+   }
+  ],
+  "file": "recordings/ur/v5-12.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-13",
+  "reference": "علی کو بقایا رقم کی یاد دہانی بھیجیں",
+  "expected": [
+   {
+    "type": "reminder.send",
+    "customer": "علی"
+   }
+  ],
+  "file": "recordings/ur/v5-13.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-14",
+  "reference": "احمد خان کو 77 کا بل بھیجو، نہیں 5000 کا بھیجو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "احمد خان",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 5000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ur/v5-14.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-15",
+  "reference": "چینی کے 6 پیکٹ 750 روپے فی پیکٹ شامل کریں",
+  "expected": [
+   {
+    "type": "stock.update",
+    "name": "چینی",
+    "quantity": 6,
+    "price": 750
+   }
+  ],
+  "file": "recordings/ur/v5-15.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-16",
+  "reference": "دکان کا کرایہ 12000 روپے خرچ لکھو",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "rent",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/ur/v5-16.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-17",
+  "reference": "بجلی کے بل پر 300 روپے خرچ ہوئے",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "utilities",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/ur/v5-17.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-18",
+  "reference": "علی نے دو ہزار روپے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/ur/v5-18.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-19",
+  "reference": "علی نے ڈیڑھ لاکھ روپے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 150000
+   }
+  ],
+  "file": "recordings/ur/v5-19.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-20",
+  "reference": "علی نے ڈھائی ہزار روپے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2500
+   }
+  ],
+  "file": "recordings/ur/v5-20.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-21",
+  "reference": "علی نے ساڑھے تین ہزار روپے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 3500
+   }
+  ],
+  "file": "recordings/ur/v5-21.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-22",
+  "reference": "علی نے پندرہ سو روپے دیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 1500
+   }
+  ],
+  "file": "recordings/ur/v5-22.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-23",
+  "reference": "علی نے پانچ ہزار پانچ سو روپے ادا کیے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 5500
+   }
+  ],
+  "file": "recordings/ur/v5-23.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-24",
+  "reference": "آج کتنی فروخت ہوئی؟",
+  "expected": [
+   {
+    "type": "report.sales"
+   }
+  ],
+  "file": "recordings/ur/v5-24.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-25",
+  "reference": "کس کے پیسے باقی ہیں؟",
+  "expected": [
+   {
+    "type": "report.dues"
+   }
+  ],
+  "file": "recordings/ur/v5-25.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-26",
+  "reference": "اس ماہ میرا بہترین گاہک کون ہے؟",
+  "expected": [
+   {
+    "type": "report.best"
+   }
+  ],
+  "file": "recordings/ur/v5-26.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-27",
+  "reference": "موسم کیسا ہے",
+  "expected": null,
+  "file": "recordings/ur/v5-27.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-28",
+  "reference": "علی کو بلاؤ",
+  "expected": null,
+  "file": "recordings/ur/v5-28.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-29",
+  "reference": "علی نے روپے دیے",
+  "expected": null,
+  "file": "recordings/ur/v5-29.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-30",
+  "reference": "سب بل ختم کر دو",
+  "expected": null,
+  "file": "recordings/ur/v5-30.webm"
+ },
+ {
+  "language": "ur",
+  "id": "v5-31",
+  "reference": "علی کو گاہک بنائیں، فون 0300123",
+  "expected": null,
+  "file": "recordings/ur/v5-31.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-01",
+  "reference": "علی نوں گاہک بناؤ، فون 03001234567",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "علی",
+    "phone": "03001234567"
+   }
+  ],
+  "file": "recordings/pa/v5-01.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-02",
+  "reference": "احمد خان نوں نواں گاہک پاؤ، اوہدا نمبر ۰۳۱۲۵۵۵۶۶۷۷ اے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "احمد خان",
+    "phone": "03125556677"
+   }
+  ],
+  "file": "recordings/pa/v5-02.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-03",
+  "reference": "عثمان نوں چاہ دا 750 روپے دا بل بھیجو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "عثمان",
+    "items": [
+     {
+      "name": "چاہ",
+      "quantity": 1,
+      "price": 750
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-03.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-04",
+  "reference": "فاطمہ دا 12000 دا بل بناؤ",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "فاطمہ",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 12000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-04.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-05",
+  "reference": "رشید نوں سلائی مشین دا ۳۰۰ روپے دا بل بھیجو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "رشید",
+    "items": [
+     {
+      "name": "سلائی مشین",
+      "quantity": 1,
+      "price": 300
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-05.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-06",
+  "reference": "بلال نے 45000 روپے دے دتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "بلال",
+    "amount": 45000
+   }
+  ],
+  "file": "recordings/pa/v5-06.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-07",
+  "reference": "علی نے ۲۰۰۰ روپے دتے نیں",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/pa/v5-07.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-08",
+  "reference": "احمد خان توں 5000 روپے وصول ہوئے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "احمد خان",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/pa/v5-08.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-09",
+  "reference": "عثمان دے بل وچ 750 روپے رعایت دیو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "عثمان",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/pa/v5-09.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-10",
+  "reference": "فاطمہ نوں 12000 دی چھوٹ دیو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "فاطمہ",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/pa/v5-10.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-11",
+  "reference": "رشید دا 9000 دا بل بناؤ تے اوہنوں 300 رعایت دیو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "رشید",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 9000
+     }
+    ]
+   },
+   {
+    "type": "invoice.discount",
+    "customer": "رشید",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/pa/v5-11.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-12",
+  "reference": "بلال نوں بقایا دی یاد دہانی بھیجو",
+  "expected": [
+   {
+    "type": "reminder.send",
+    "customer": "بلال"
+   }
+  ],
+  "file": "recordings/pa/v5-12.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-13",
+  "reference": "علی نوں 77 دا بل بھیجو، نئیں 2000 دا بھیجو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علی",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-13.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-14",
+  "reference": "چینی دے 5 پیکٹ 5000 روپے فی پیکٹ پاؤ",
+  "expected": [
+   {
+    "type": "stock.update",
+    "name": "چینی",
+    "quantity": 5,
+    "price": 5000
+   }
+  ],
+  "file": "recordings/pa/v5-14.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-15",
+  "reference": "دکان دا کرایہ 750 روپے خرچ لکھو",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "rent",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/pa/v5-15.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-16",
+  "reference": "فاطمہ نوں گاہک بنا دیو، فون نمبر 03459998887 اے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمہ",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/pa/v5-16.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-17",
+  "reference": "علی نے دو ہزار روپے دتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/pa/v5-17.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-18",
+  "reference": "علی نے ڈیڑھ لکھ روپے دتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 150000
+   }
+  ],
+  "file": "recordings/pa/v5-18.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-19",
+  "reference": "علی نے ڈھائی ہزار روپے دتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2500
+   }
+  ],
+  "file": "recordings/pa/v5-19.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-20",
+  "reference": "اج کنی وکری ہوئی؟",
+  "expected": [
+   {
+    "type": "report.sales"
+   }
+  ],
+  "file": "recordings/pa/v5-20.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-21",
+  "reference": "کس دے پیسے باقی نیں؟",
+  "expected": [
+   {
+    "type": "report.dues"
+   }
+  ],
+  "file": "recordings/pa/v5-21.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-22",
+  "reference": "ایس مہینے میرا چنگا گاہک کون اے؟",
+  "expected": [
+   {
+    "type": "report.best"
+   }
+  ],
+  "file": "recordings/pa/v5-22.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-23",
+  "reference": "موسم کیہو جیہا اے",
+  "expected": null,
+  "file": "recordings/pa/v5-23.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-24",
+  "reference": "علی نے روپے دتے",
+  "expected": null,
+  "file": "recordings/pa/v5-24.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-25",
+  "reference": "سارے بل مکا دیو",
+  "expected": null,
+  "file": "recordings/pa/v5-25.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-26",
+  "reference": "علی نوں گاہک بناؤ، فون 0300123",
+  "expected": null,
+  "file": "recordings/pa/v5-26.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-27",
+  "reference": "فاطمہ نوں گاہک بناؤ، فون 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمہ",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/pa/v5-27.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-28",
+  "reference": "رشید نوں نواں گاہک پاؤ، اوہدا نمبر ۰۳۲۱۴۵۶۷۸۹۰ اے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "رشید",
+    "phone": "03214567890"
+   }
+  ],
+  "file": "recordings/pa/v5-28.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-29",
+  "reference": "بلال نوں چاہ دا 45000 روپے دا بل بھیجو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "چاہ",
+      "quantity": 1,
+      "price": 45000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-29.webm"
+ },
+ {
+  "language": "pa",
+  "id": "v5-30",
+  "reference": "علی دا 2000 دا بل بناؤ",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علی",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/pa/v5-30.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-01",
+  "reference": "علي پېرودونکی اضافه کړه، شمېره 03001234567",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "علي",
+    "phone": "03001234567"
+   }
+  ],
+  "file": "recordings/ps/v5-01.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-02",
+  "reference": "احمد خان نوی پېرودونکی کړه، شمېره یې ۰۳۱۲۵۵۵۶۶۷۷ ده",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "احمد خان",
+    "phone": "03125556677"
+   }
+  ],
+  "file": "recordings/ps/v5-02.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-03",
+  "reference": "زرغونه ته د چای 750 روپۍ بل ولېږه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "زرغونه",
+    "items": [
+     {
+      "name": "چای",
+      "quantity": 1,
+      "price": 750
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-03.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-04",
+  "reference": "فاطمه ته د 12000 روپو بل جوړ کړه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "فاطمه",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 12000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-04.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-05",
+  "reference": "ګلاب ته د ګنډلو ماشین ۳۰۰ روپۍ بل ولېږه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "ګلاب",
+    "items": [
+     {
+      "name": "ګنډلو ماشین",
+      "quantity": 1,
+      "price": 300
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-05.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-06",
+  "reference": "بلال 45000 روپۍ ورکړې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "بلال",
+    "amount": 45000
+   }
+  ],
+  "file": "recordings/ps/v5-06.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-07",
+  "reference": "علي ۲۰۰۰ روپۍ راکړې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/ps/v5-07.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-08",
+  "reference": "له احمد خان څخه 5000 روپۍ ترلاسه شوې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "احمد خان",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/ps/v5-08.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-09",
+  "reference": "د زرغونه بل ته 750 روپۍ تخفیف ورکړه",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "زرغونه",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/ps/v5-09.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-10",
+  "reference": "فاطمه ته 12000 رعایت ورکړه",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "فاطمه",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/ps/v5-10.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-11",
+  "reference": "ګلاب ته د 9000 بل جوړ کړه او 300 تخفیف ورکړه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "ګلاب",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 9000
+     }
+    ]
+   },
+   {
+    "type": "invoice.discount",
+    "customer": "ګلاب",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/ps/v5-11.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-12",
+  "reference": "بلال ته د پور یادونه ولېږه",
+  "expected": [
+   {
+    "type": "reminder.send",
+    "customer": "بلال"
+   }
+  ],
+  "file": "recordings/ps/v5-12.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-13",
+  "reference": "علي ته د 77 بل ولېږه، نه 2000 ولېږه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علي",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-13.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-14",
+  "reference": "5 بوره پاکټونه هر یو 5000 روپۍ اضافه کړه",
+  "expected": [
+   {
+    "type": "stock.update",
+    "name": "بوره",
+    "quantity": 5,
+    "price": 5000
+   }
+  ],
+  "file": "recordings/ps/v5-14.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-15",
+  "reference": "د دکان کرایه 750 روپۍ لګښت ولیکه",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "rent",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/ps/v5-15.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-16",
+  "reference": "فاطمه د پېرودونکي په توګه اضافه کړه، شمېره 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمه",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/ps/v5-16.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-17",
+  "reference": "علي دوه زره روپۍ ورکړې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/ps/v5-17.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-18",
+  "reference": "علي پنځه زره روپۍ ورکړې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/ps/v5-18.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-19",
+  "reference": "علي پنځه سوه روپۍ ورکړې",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 500
+   }
+  ],
+  "file": "recordings/ps/v5-19.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-20",
+  "reference": "نن څومره خرڅلاو وشو؟",
+  "expected": [
+   {
+    "type": "report.sales"
+   }
+  ],
+  "file": "recordings/ps/v5-20.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-21",
+  "reference": "څوک پوروړی دی؟",
+  "expected": [
+   {
+    "type": "report.dues"
+   }
+  ],
+  "file": "recordings/ps/v5-21.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-22",
+  "reference": "دا میاشت زما غوره پېرودونکی څوک دی؟",
+  "expected": [
+   {
+    "type": "report.best"
+   }
+  ],
+  "file": "recordings/ps/v5-22.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-23",
+  "reference": "هوا څنګه ده",
+  "expected": null,
+  "file": "recordings/ps/v5-23.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-24",
+  "reference": "علي روپۍ ورکړې",
+  "expected": null,
+  "file": "recordings/ps/v5-24.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-25",
+  "reference": "ټول بلونه پاک کړه",
+  "expected": null,
+  "file": "recordings/ps/v5-25.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-26",
+  "reference": "علي پېرودونکی اضافه کړه، شمېره 0300123",
+  "expected": null,
+  "file": "recordings/ps/v5-26.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-27",
+  "reference": "فاطمه پېرودونکی اضافه کړه، شمېره 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمه",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/ps/v5-27.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-28",
+  "reference": "ګلاب نوی پېرودونکی کړه، شمېره یې ۰۳۲۱۴۵۶۷۸۹۰ ده",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "ګلاب",
+    "phone": "03214567890"
+   }
+  ],
+  "file": "recordings/ps/v5-28.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-29",
+  "reference": "بلال ته د چای 45000 روپۍ بل ولېږه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "چای",
+      "quantity": 1,
+      "price": 45000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-29.webm"
+ },
+ {
+  "language": "ps",
+  "id": "v5-30",
+  "reference": "علي ته د 2000 روپو بل جوړ کړه",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علي",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/ps/v5-30.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-01",
+  "reference": "علي گراهڪ شامل ڪريو، فون 03001234567",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "علي",
+    "phone": "03001234567"
+   }
+  ],
+  "file": "recordings/sd/v5-01.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-02",
+  "reference": "احمد خان کي نئون گراهڪ بڻايو، نمبر ۰۳۱۲۵۵۵۶۶۷۷ آهي",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "احمد خان",
+    "phone": "03125556677"
+   }
+  ],
+  "file": "recordings/sd/v5-02.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-03",
+  "reference": "عثمان کي چانهه جو 750 روپين جو بل موڪليو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "عثمان",
+    "items": [
+     {
+      "name": "چانهه",
+      "quantity": 1,
+      "price": 750
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-03.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-04",
+  "reference": "فاطمه جو 12000 جو بل ٺاهيو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "فاطمه",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 12000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-04.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-05",
+  "reference": "سومرو کي سلائي مشين جو ۳۰۰ روپين جو بل موڪليو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "سومرو",
+    "items": [
+     {
+      "name": "سلائي مشين",
+      "quantity": 1,
+      "price": 300
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-05.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-06",
+  "reference": "بلال 45000 روپيا ادا ڪيا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "بلال",
+    "amount": 45000
+   }
+  ],
+  "file": "recordings/sd/v5-06.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-07",
+  "reference": "علي ۲۰۰۰ روپيا ڏنا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/sd/v5-07.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-08",
+  "reference": "احمد خان کان 5000 روپيا وصول ٿيا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "احمد خان",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/sd/v5-08.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-09",
+  "reference": "عثمان جي بل ۾ 750 روپيا رعايت ڏيو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "عثمان",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/sd/v5-09.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-10",
+  "reference": "فاطمه کي 12000 رعايت ڏيو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "فاطمه",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/sd/v5-10.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-11",
+  "reference": "سومرو جو 9000 جو بل ٺاهيو ۽ ان کي 300 رعايت ڏيو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "سومرو",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 9000
+     }
+    ]
+   },
+   {
+    "type": "invoice.discount",
+    "customer": "سومرو",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/sd/v5-11.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-12",
+  "reference": "بلال کي رهيل رقم ياد ڏياريو",
+  "expected": [
+   {
+    "type": "reminder.send",
+    "customer": "بلال"
+   }
+  ],
+  "file": "recordings/sd/v5-12.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-13",
+  "reference": "علي کي 77 جو بل موڪليو، نه 2000 جو موڪليو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علي",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-13.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-14",
+  "reference": "کنڊ جا 5 پيڪٽ 5000 روپيا في پيڪٽ شامل ڪريو",
+  "expected": [
+   {
+    "type": "stock.update",
+    "name": "کنڊ",
+    "quantity": 5,
+    "price": 5000
+   }
+  ],
+  "file": "recordings/sd/v5-14.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-15",
+  "reference": "دڪان جو ڪرايو 750 روپيا خرچ لکو",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "rent",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/sd/v5-15.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-16",
+  "reference": "گراهڪ فاطمه شامل ڪريو، نمبر 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمه",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/sd/v5-16.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-17",
+  "reference": "علي ٻه هزار روپيا ڏنا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/sd/v5-17.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-18",
+  "reference": "علي پنج هزار روپيا ڏنا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/sd/v5-18.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-19",
+  "reference": "علي پنج سئو روپيا ڏنا",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علي",
+    "amount": 500
+   }
+  ],
+  "file": "recordings/sd/v5-19.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-20",
+  "reference": "اڄ ڪيترو وڪرو ٿيو؟",
+  "expected": [
+   {
+    "type": "report.sales"
+   }
+  ],
+  "file": "recordings/sd/v5-20.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-21",
+  "reference": "ڪنهن تي رقم رهيل آهي؟",
+  "expected": [
+   {
+    "type": "report.dues"
+   }
+  ],
+  "file": "recordings/sd/v5-21.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-22",
+  "reference": "هن مهيني منهنجو بهترين گراهڪ ڪير آهي؟",
+  "expected": [
+   {
+    "type": "report.best"
+   }
+  ],
+  "file": "recordings/sd/v5-22.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-23",
+  "reference": "موسم ڪيئن آهي",
+  "expected": null,
+  "file": "recordings/sd/v5-23.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-24",
+  "reference": "علي روپيا ڏنا",
+  "expected": null,
+  "file": "recordings/sd/v5-24.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-25",
+  "reference": "سڀ بل ختم ڪريو",
+  "expected": null,
+  "file": "recordings/sd/v5-25.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-26",
+  "reference": "علي گراهڪ شامل ڪريو، فون 0300123",
+  "expected": null,
+  "file": "recordings/sd/v5-26.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-27",
+  "reference": "فاطمه گراهڪ شامل ڪريو، فون 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمه",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/sd/v5-27.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-28",
+  "reference": "سومرو کي نئون گراهڪ بڻايو، نمبر ۰۳۲۱۴۵۶۷۸۹۰ آهي",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "سومرو",
+    "phone": "03214567890"
+   }
+  ],
+  "file": "recordings/sd/v5-28.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-29",
+  "reference": "بلال کي چانهه جو 45000 روپين جو بل موڪليو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "چانهه",
+      "quantity": 1,
+      "price": 45000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-29.webm"
+ },
+ {
+  "language": "sd",
+  "id": "v5-30",
+  "reference": "علي جو 2000 جو بل ٺاهيو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علي",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/sd/v5-30.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-01",
+  "reference": "علی کوں گاہک بناؤ، فون 03001234567",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "علی",
+    "phone": "03001234567"
+   }
+  ],
+  "file": "recordings/skr/v5-01.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-02",
+  "reference": "احمد خان کوں نواں گاہک بݨاؤ، اوندا نمبر ۰۳۱۲۵۵۵۶۶۷۷ ہے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "احمد خان",
+    "phone": "03125556677"
+   }
+  ],
+  "file": "recordings/skr/v5-02.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-03",
+  "reference": "عثمان کوں چاہ دا 750 روپے دا بل گھلو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "عثمان",
+    "items": [
+     {
+      "name": "چاہ",
+      "quantity": 1,
+      "price": 750
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-03.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-04",
+  "reference": "فاطمہ دا 12000 دا بل بݨاؤ",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "فاطمہ",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 12000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-04.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-05",
+  "reference": "رشید کوں سلائی مشین دا ۳۰۰ روپے دا بل گھلو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "رشید",
+    "items": [
+     {
+      "name": "سلائی مشین",
+      "quantity": 1,
+      "price": 300
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-05.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-06",
+  "reference": "بلال 45000 روپے ݙتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "بلال",
+    "amount": 45000
+   }
+  ],
+  "file": "recordings/skr/v5-06.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-07",
+  "reference": "علی نے ۲۰۰۰ روپے ݙے ݙتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/skr/v5-07.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-08",
+  "reference": "احمد خان کولوں 5000 روپے وصول تھئے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "احمد خان",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/skr/v5-08.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-09",
+  "reference": "عثمان دے بل وچ 750 روپے رعایت ݙیو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "عثمان",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/skr/v5-09.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-10",
+  "reference": "فاطمہ کوں 12000 رعایت ݙیو",
+  "expected": [
+   {
+    "type": "invoice.discount",
+    "customer": "فاطمہ",
+    "amount": 12000
+   }
+  ],
+  "file": "recordings/skr/v5-10.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-11",
+  "reference": "رشید دا 9000 دا بل بݨاؤ تے اونکوں 300 رعایت ݙیو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "رشید",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 9000
+     }
+    ]
+   },
+   {
+    "type": "invoice.discount",
+    "customer": "رشید",
+    "amount": 300
+   }
+  ],
+  "file": "recordings/skr/v5-11.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-12",
+  "reference": "بلال کوں بقایا دی یاد دہانی گھلو",
+  "expected": [
+   {
+    "type": "reminder.send",
+    "customer": "بلال"
+   }
+  ],
+  "file": "recordings/skr/v5-12.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-13",
+  "reference": "علی کوں 77 دا بل گھلو، نہیں 2000 دا گھلو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علی",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-13.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-14",
+  "reference": "کھنڈ دے 5 پیکٹ 5000 روپے فی پیکٹ شامل کرو",
+  "expected": [
+   {
+    "type": "stock.update",
+    "name": "کھنڈ",
+    "quantity": 5,
+    "price": 5000
+   }
+  ],
+  "file": "recordings/skr/v5-14.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-15",
+  "reference": "دکان دا کرایہ 750 روپے خرچ لکھو",
+  "expected": [
+   {
+    "type": "expense.add",
+    "category": "rent",
+    "amount": 750
+   }
+  ],
+  "file": "recordings/skr/v5-15.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-16",
+  "reference": "فاطمہ کوں گاہک بݨا ݙیو، فون نمبر 03459998887 ہے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمہ",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/skr/v5-16.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-17",
+  "reference": "علی ݙو ہزار روپے ݙتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 2000
+   }
+  ],
+  "file": "recordings/skr/v5-17.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-18",
+  "reference": "علی پنج ہزار روپے ݙتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 5000
+   }
+  ],
+  "file": "recordings/skr/v5-18.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-19",
+  "reference": "علی ݙیڈھ لکھ روپے ݙتے",
+  "expected": [
+   {
+    "type": "payment.record",
+    "customer": "علی",
+    "amount": 150000
+   }
+  ],
+  "file": "recordings/skr/v5-19.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-20",
+  "reference": "اڄ کنی وکری ہوئی؟",
+  "expected": [
+   {
+    "type": "report.sales"
+   }
+  ],
+  "file": "recordings/skr/v5-20.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-21",
+  "reference": "کیں دے پیسے باقی ہن؟",
+  "expected": [
+   {
+    "type": "report.dues"
+   }
+  ],
+  "file": "recordings/skr/v5-21.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-22",
+  "reference": "ایں مہینے میݙا چنگا گاہک کون ہے؟",
+  "expected": [
+   {
+    "type": "report.best"
+   }
+  ],
+  "file": "recordings/skr/v5-22.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-23",
+  "reference": "موسم کیویں ہے",
+  "expected": null,
+  "file": "recordings/skr/v5-23.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-24",
+  "reference": "علی روپے ݙتے",
+  "expected": null,
+  "file": "recordings/skr/v5-24.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-25",
+  "reference": "سارے بل مکا ݙیو",
+  "expected": null,
+  "file": "recordings/skr/v5-25.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-26",
+  "reference": "علی کوں گاہک بݨاؤ، فون 0300123",
+  "expected": null,
+  "file": "recordings/skr/v5-26.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-27",
+  "reference": "فاطمہ کوں گاہک بناؤ، فون 03459998887",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "فاطمہ",
+    "phone": "03459998887"
+   }
+  ],
+  "file": "recordings/skr/v5-27.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-28",
+  "reference": "رشید کوں نواں گاہک بݨاؤ، اوندا نمبر ۰۳۲۱۴۵۶۷۸۹۰ ہے",
+  "expected": [
+   {
+    "type": "customer.add",
+    "name": "رشید",
+    "phone": "03214567890"
+   }
+  ],
+  "file": "recordings/skr/v5-28.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-29",
+  "reference": "بلال کوں چاہ دا 45000 روپے دا بل گھلو",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "بلال",
+    "items": [
+     {
+      "name": "چاہ",
+      "quantity": 1,
+      "price": 45000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-29.webm"
+ },
+ {
+  "language": "skr",
+  "id": "v5-30",
+  "reference": "علی دا 2000 دا بل بݨاؤ",
+  "expected": [
+   {
+    "type": "invoice.create",
+    "customer": "علی",
+    "items": [
+     {
+      "name": "*",
+      "quantity": 1,
+      "price": 2000
+     }
+    ]
+   }
+  ],
+  "file": "recordings/skr/v5-30.webm"
+ }
+]

@@ -1,0 +1,14 @@
+flowchart TB
+  O([Owner]) -->|speech, text, forms| P1((1 Understand))
+  P1 -->|prepared actions| P2((2 Review))
+  O -->|correct, confirm, cancel| P2
+  P2 -->|confirmed actions| P3((3 Save))
+  D1[(Customers, products,<br/>suppliers)] --> P1
+  P3 --> D1
+  P3 --> D2[(Invoices, payments,<br/>purchases, expenses)]
+  P3 --> D3[(Notices, audit, events)]
+  D2 --> P4((4 Report))
+  P4 -->|dashboard, PDF, Excel| O
+  D2 --> P5((5 Customer page))
+  D3 --> P5
+  P5 -->|bills, balance, notices| C([Customer])

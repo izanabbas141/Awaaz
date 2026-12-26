@@ -1,0 +1,18 @@
+erDiagram
+  BUSINESS ||--o{ CUSTOMER : has
+  BUSINESS ||--o{ PRODUCT : stocks
+  BUSINESS ||--o{ SUPPLIER : "buys from"
+  BUSINESS ||--o{ EXPENSE : records
+  BUSINESS ||--o{ COMMAND : prepares
+  BUSINESS ||--o{ AUDIT_LOG : keeps
+  CUSTOMER ||--o{ INVOICE : receives
+  CUSTOMER ||--o{ REMINDER : receives
+  CUSTOMER ||--o{ NOTIFICATION : reads
+  INVOICE ||--|{ ITEM : contains
+  INVOICE ||--o{ PAYMENT : "is paid by"
+  INVOICE ||--o{ DISCOUNT : "is reduced by"
+  INVOICE ||--o{ SHARE : "is opened with"
+  PRODUCT ||--o{ INVENTORY_MOVEMENT : "changes by"
+  SUPPLIER ||--o{ PURCHASE : sells
+  SUPPLIER ||--o{ SUPPLIER_PAYMENT : "is paid by"
+  COMMAND ||--o{ DOMAIN_EVENT : produces

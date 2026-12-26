@@ -1,0 +1,10 @@
+  ok  no database: refuses to create one silently
+  ok  foreign program on the app port: explained, not closed
+  ok  starts existing replica set and the app
+  ok  live profile, MongoDB storage, honest degraded services
+  ok  login code shown in the window but never in the log file
+  ok  second start detects the running copy
+  ok  STOP ends app and its own database cleanly
+  ok  a database started elsewhere is left running
+
+  Launcher checks passed.

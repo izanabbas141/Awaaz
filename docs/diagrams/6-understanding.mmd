@@ -1,0 +1,19 @@
+flowchart TB
+  A[Audio] --> B[FFprobe: length 0.3 to 31 s]
+  B --> C[Filter rumble, level volume]
+  C --> D{Dedicated model<br/>installed?}
+  D -->|yes| E[Regional Whisper Small, INT8]
+  D -->|no| F[Fallback model<br/>shown as fallback]
+  E & F --> G[Text]
+  H[Typed text] --> G
+  G --> I[Normalise script, digits, spelling]
+  I --> J{Grammar and rules<br/>understand it?}
+  J -->|yes| K[Strict actions]
+  J -->|detail missing| L[Ask the owner]
+  J -->|no| M[Qwen3 4B, JSON only]
+  M --> N{Every name, phone and<br/>amount was really said?}
+  N -->|yes| K
+  N -->|no| L
+  K --> O[Zod schema and business rules]
+  O --> P[Review card]
+  L --> P

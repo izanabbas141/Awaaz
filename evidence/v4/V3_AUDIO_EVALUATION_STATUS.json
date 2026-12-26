@@ -1,0 +1,55 @@
+{
+  "scope": "Real recordings only; absent recordings are not evaluated. Do not publish transcripts containing real customer information.",
+  "summary": [
+    {
+      "language": "ur",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null,
+      "exactSlotAccuracy": null,
+      "p50TotalMs": null,
+      "p95TotalMs": null
+    },
+    {
+      "language": "pa",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null,
+      "exactSlotAccuracy": null,
+      "p50TotalMs": null,
+      "p95TotalMs": null
+    },
+    {
+      "language": "ps",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null,
+      "exactSlotAccuracy": null,
+      "p50TotalMs": null,
+      "p95TotalMs": null
+    },
+    {
+      "language": "sd",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null,
+      "exactSlotAccuracy": null,
+      "p50TotalMs": null,
+      "p95TotalMs": null
+    },
+    {
+      "language": "skr",
+      "recorded": 0,
+      "planned": 13,
+      "wer": null,
+      "intentAccuracy": null,
+      "exactSlotAccuracy": null,
+      "p50TotalMs": null,
+      "p95TotalMs": null
+    }
+  ]
+}

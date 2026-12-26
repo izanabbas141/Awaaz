@@ -1,0 +1,16 @@
+# Optional companions for Node.js running on Windows with an existing local MongoDB.
+# Run selected services only; do not start "app" or "mongo" with this override.
+services:
+  redis:
+    ports: ["127.0.0.1:6379:6379"]
+  kafka:
+    environment:
+      KAFKA_LISTENERS: INTERNAL://:9092,CONTROLLER://:9093,HOST://:29092
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,HOST://localhost:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+    ports: ["127.0.0.1:29092:29092"]
+  asr:
+    ports: ["127.0.0.1:8000:8000"]
+  ollama:
+    ports: ["127.0.0.1:11434:11434"]

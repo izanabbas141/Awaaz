@@ -1,0 +1,55 @@
+import {useState} from 'react';
+import {ArrowDownRight, ArrowUpRight, Mic, Sparkles, Info, TriangleAlert, CircleAlert, CircleCheck} from 'lucide-react';
+import {api, useApp, useGet, type Row} from '../lib/app';
+import {Empty, Loading, Money, Num, PageHead, Problem, Section, Spinner} from '../components/ui';
+import {COLOR, Columns, Ranked, StatusSplit, Trend} from '../components/charts';
+import {useAction} from '../components/forms';
+export const PERIODS = ['today', 'yesterday', '7d', '30d', 'month', 'lastMonth', 'year', 'custom'];
+export function useRange(initial = '30d') {
+  const {t} = useApp(), [period, setPeriod] = useState(initial), [from, setFrom] = useState(''), [to, setTo] = useState(''), ready = period !== 'custom' || (from && to), query = 'period=' + period + (period === 'custom' ? '&from=' + from + '&to=' + to : '');
+  const control = <div className="flex flex-wrap items-center gap-2"><select className="field !w-auto !min-h-10 !py-1" aria-label={t('date')} value={period} onChange={e => setPeriod(e.target.value)}>{PERIODS.map(p => <option key={p} value={p}>{t('p.' + p)}</option>)}</select>{period === 'custom' && <><input type="date" dir="ltr" className="field !w-auto !min-h-10 !py-1" aria-label={t('from')} value={from} max={to || undefined} onChange={e => setFrom(e.target.value)} /><input type="date" dir="ltr" className="field !w-auto !min-h-10 !py-1" aria-label={t('to')} value={to} min={from || undefined} onChange={e => setTo(e.target.value)} /></>}</div>;
+  return {query: ready ? query : null, period, control};
+}
+export function Change({v, invert}: {v: number | null | undefined; invert?: boolean}) {
+  const {t} = useApp(); if (v === undefined) return null; if (v === null) return <span className="text-xs text-soft">{t('noPrev')}</span>; const good = invert ? v <= 0 : v >= 0, I = v >= 0 ? ArrowUpRight : ArrowDownRight;
+  return <span className="text-xs text-soft"><span className={'inline-flex items-center font-semibold ' + (v === 0 ? '' : good ? 'text-ok' : 'text-bad')}><I size={14} aria-hidden /><Num>{Math.abs(v)}%</Num></span> {t('vsPrev')}</span>;
+}
+export function Insights({list, period}: {list: Row[]; period: string}) {
+  const {t, lang, money, error, me} = useApp(), [text, setText] = useState(''), [busy, setBusy] = useState(false), icons: Row = {danger: [CircleAlert, 'text-bad'], warning: [TriangleAlert, 'text-warn'], success: [CircleCheck, 'text-ok'], info: [Info, 'text-info']};
+  return <Section title={t('insights')} action={me?.demo ? undefined : <button className="btn btn-ghost !min-h-8 text-accent" disabled={busy || !list.length} onClick={async () => { setBusy(true); try { setText((await api.post('/insights/ai', {language: lang, period})).text); } catch (e) { error(e); } finally { setBusy(false); } }}>{busy ? <Spinner size={16} /> : <Sparkles size={16} />}{t('aiSummary')}</button>}>
+    {text && <p className="rounded-xl bg-mint p-4 mb-3" dir="auto">{text}</p>}{list.length ? <ul className="divide-y">{list.map(i => { const [I, tone] = icons[i.level]; return <li key={i.key} className="flex gap-3 py-2.5"><I size={18} className={'shrink-0 mt-1 ' + tone} aria-hidden /><span>{t('in.' + i.key, {...i.params, ...(i.params.amount !== undefined ? {amount: '\u2066' + money(i.params.amount).replace(' ', '\u00a0') + '\u2069'} : {})})}</span></li>; })}</ul> : <p className="py-6 text-center text-soft">{t('empty')}</p>}<p className="text-xs text-soft mt-2">{t('insightBasis')}</p></Section>;
+}
+export function Dashboard() {
+  const {t, me, go} = useApp(), action = useAction(), range = useRange(), {data: d, error, busy, retry} = useGet<Row>(range.query && '/analytics?' + range.query);
+  if (!d) return error ? <Problem text={error} retry={retry} /> : <Loading />;
+  const k = d.kpis, S = (key: 'sales' | 'expenses' | 'collected' | 'profit') => ({key, label: t('k.' + key), color: COLOR[key]});
+  const cells: [string, React.ReactNode, React.ReactNode, string][] = [
+    ['k.month', <Money v={k.month.value} />, <Change v={k.month.change} />, 'reports'], ['k.revenue', <Money v={k.revenue.value} />, null, 'reports'], ['k.profit', <Money v={k.profit.value} />, k.profit.costUnknown ? <span className="text-xs text-warn">{t('costNote', {count: k.profit.costUnknown})}</span> : <Change v={k.profit.change} />, 'reports'],
+    ['k.dues', <Money v={k.dues.value} />, d.overdue.count ? <span className="text-xs text-bad font-medium">{t('s.overdue')}: <Num>{d.overdue.count}</Num></span> : null, 'invoices'], ['k.expenses', <Money v={k.expenses.value} />, <Change v={k.expenses.change} invert />, 'expenses'], ['k.inventory', <Money v={k.inventory.value} />, k.inventory.unvalued ? <span className="text-xs text-warn">{t('unvaluedNote', {count: k.inventory.unvalued})}</span> : null, 'inventory'],
+    ['k.customers', <Num>{k.customers.value}</Num>, null, 'customers'], ['k.invoices', <Num>{k.invoices.value}</Num>, <Change v={k.invoices.change} />, 'invoices'], ['k.lowStock', <Num className={k.lowStock.value ? 'text-warn' : ''}>{k.lowStock.value}</Num>, null, 'inventory']];
+  const fresh = !k.revenue.value && !k.customers.value;
+  return <><PageHead title={me?.name || t('dashboard')} sub={t('greeting')}>{range.control}</PageHead>
+    <div className={'space-y-5 transition-opacity ' + (busy && d ? 'opacity-70' : '')}>
+      <div className="grid lg:grid-cols-[minmax(17rem,1fr)_2.2fr] gap-5">
+        <section className="rounded-2xl bg-navy dark:bg-card dark:border text-white p-6 flex flex-col"><p className="text-white/75">{t('k.today')}</p><p className="text-4xl font-bold mt-1 mb-1"><Money v={k.today.value} /></p><div className="[&_*]:!text-white/80"><Change v={k.today.change} /></div><div className="mt-auto pt-8"><button className="flex w-full items-center gap-4 rounded-xl bg-[#34D399] text-[#06281F] p-3 text-start font-semibold hover:brightness-105" onClick={() => go('assistant')}><span className="size-12 rounded-full bg-[#06281F] text-[#34D399] grid place-items-center shrink-0"><Mic size={22} /></span><span>{t('v.title')}</span></button></div></section>
+        <section className="card grid grid-cols-2 md:grid-cols-3 overflow-hidden gap-px bg-line">{cells.map(([key, v, note, to]) => <a key={key} href={'#/' + to} className="bg-card p-4 sm:px-5 hover:bg-hover last:max-md:col-span-2"><p className="text-sm text-soft">{t(key)}</p><p className="text-xl font-bold">{v}</p><div className="min-h-5 leading-5">{note}</div></a>)}</section></div>
+      {fresh && <div className="card"><Empty text={t('emptyHint')} action={<div className="flex flex-wrap justify-center gap-2"><button className="btn btn-main" onClick={() => go('assistant')}><Mic size={16} />{t('assistant')}</button><button className="btn btn-line" onClick={() => action({type: 'customer.add'})}>{t('newCustomer')}</button></div>} /></div>}
+      {!fresh && <><div className="grid lg:grid-cols-[1.7fr_1fr] gap-5"><Trend title={t('c.trend')} rows={d.trend} series={[S('sales'), S('expenses')]} /><Insights list={d.insights} period={range.period === 'custom' ? '30d' : range.period} /></div>
+      <div className="grid md:grid-cols-2 gap-5"><Trend title={t('c.collection')} rows={d.trend} series={[S('collected')]} bars /><StatusSplit title={t('c.status')} rows={d.statuses} /></div>
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5"><Ranked title={t('c.dues')} color={COLOR.expenses} rows={d.dues.slice(0, 5).map((x: Row) => ({name: x.name, value: x.amount, id: x.customerId}))} onRow={id => go('customers/' + id)} /><Ranked title={t('c.customers')} rows={d.topCustomers.map((x: Row) => ({name: x.name, value: x.amount, id: x.customerId}))} onRow={id => go('customers/' + id)} />
+        <Section title={t('c.lowStock')}>{d.lowStock.length ? <ul className="divide-y">{d.lowStock.slice(0, 6).map((p: Row) => <li key={p.id} className="flex items-center justify-between py-2"><span className="font-medium truncate">{p.name}</span><span className="flex items-center gap-3"><Num className={p.quantity <= 0 ? 'text-bad font-semibold' : 'text-warn font-semibold'}>{p.quantity}</Num><button className="text-sm font-semibold text-accent" onClick={() => action({type: 'purchase.create', items: [{name: p.name, quantity: '', cost: ''}]})}>{t('a.stock.update')}</button></span></li>)}</ul> : <p className="py-8 text-center text-soft">{t('empty')}</p>}</Section></div>
+      <Columns title={t('c.products')} rows={d.topProducts.map((x: Row) => ({name: x.name, value: x.revenue, quantity: x.quantity}))} /></>}
+    </div></>;
+}
+export function Reports() {
+  const {t, lang, error} = useApp(), range = useRange('month'), {data: d, error: bad, busy, retry} = useGet<Row>(range.query && '/analytics?' + range.query), [working, setWorking] = useState(''), S = (key: 'sales' | 'expenses' | 'collected' | 'profit') => ({key, label: t('k.' + key), color: COLOR[key]});
+  const save = async (path: string) => { setWorking(path); try { await api.download(path); } catch (e) { error(e); } finally { setWorking(''); } };
+  if (!d) return bad ? <Problem text={bad} retry={retry} /> : <Loading />; const k = d.kpis;
+  return <><PageHead title={t('reports')}>{range.control}</PageHead><div className={'space-y-5 ' + (busy ? 'opacity-70' : '')}>
+    <section className="card grid grid-cols-2 lg:grid-cols-4 gap-px bg-line overflow-hidden">{(['sales', 'collected', 'expenses', 'profit'] as const).map(x => <div key={x} className="bg-card p-5"><p className="text-sm text-soft">{t('k.' + x)}</p><p className="text-2xl font-bold"><Money v={k[x].value} /></p><Change v={k[x].change} invert={x === 'expenses'} /></div>)}</section>
+    <div className="grid lg:grid-cols-2 gap-5"><Trend title={t('c.trend')} rows={d.trend} series={[S('sales'), S('expenses')]} bars /><Trend title={t('c.profit')} rows={d.trend} series={[S('profit')]} /></div>
+    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-5"><Ranked title={t('c.categories')} color={COLOR.expenses} rows={d.categories.map((x: Row) => ({name: t('e.' + x.category), value: x.amount}))} /><Ranked title={t('c.methods')} color={COLOR.collected} rows={d.methods.map((x: Row) => ({name: t('m.' + x.method), value: x.amount}))} /><Ranked title={t('c.products')} rows={d.topProducts.slice(0, 6).map((x: Row) => ({name: x.name, value: x.revenue, note: String(x.quantity)}))} /></div>
+    <Insights list={d.insights} period={range.period === 'custom' ? 'month' : range.period} />
+    <Section title={t('exportHint')} pad={false}><ul className="divide-y">{['sales', 'payments', 'expenses', 'customers', 'products', 'inventory', 'suppliers'].map(r => <li key={r} className="flex flex-wrap items-center justify-between gap-2 px-5 py-3"><span className="font-semibold">{t('report.' + r)}</span><span className="flex gap-2">{['pdf', 'xlsx'].map(f => { const path = '/export/' + r + '.' + f + '?lang=' + lang + '&' + range.query; return <button key={f} className="btn btn-line" disabled={Boolean(working) || !range.query} onClick={() => void save(path)}>{working === path && <Spinner size={15} />}{t(f === 'pdf' ? 'pdf' : 'excel')}</button>; })}</span></li>)}</ul></Section>
+  </div></>;
+}

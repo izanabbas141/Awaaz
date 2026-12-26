@@ -1,0 +1,4522 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Awaaz Business API",
+  "version": "5.0.0",
+  "description": "Every business change is prepared as a command, reviewed, then confirmed in one database transaction. Amounts are whole Pakistani rupees; days are Asia/Karachi calendar days."
+ },
+ "servers": [
+  {
+   "url": "http://localhost:3000/api"
+  }
+ ],
+ "security": [
+  {
+   "bearer": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "owner"
+  },
+  {
+   "name": "customer"
+  },
+  {
+   "name": "any"
+  },
+  {
+   "name": "open"
+  }
+ ],
+ "paths": {
+  "/auth/request": {
+   "post": {
+    "tags": [
+     "open"
+    ],
+    "summary": "Send a login code. At most one per 30 seconds and six per hour for a phone.",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "phone": {
+          "type": "string",
+          "example": "03001234567"
+         }
+        },
+        "required": [
+         "phone"
+        ]
+       },
+       "example": {
+        "phone": "03001234567"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/verify": {
+   "post": {
+    "tags": [
+     "open"
+    ],
+    "summary": "Exchange the code for tokens. Five attempts per code.",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "phone": {
+          "type": "string",
+          "example": "03001234567"
+         },
+         "code": {
+          "type": "string",
+          "pattern": "^\\d{6}$"
+         },
+         "role": {
+          "type": "string",
+          "enum": [
+           "owner",
+           "customer"
+          ]
+         },
+         "createOwner": {
+          "type": "boolean"
+         }
+        },
+        "required": [
+         "phone",
+         "code"
+        ]
+       },
+       "example": {
+        "phone": "03001234567",
+        "code": "000000",
+        "role": "owner"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/refresh": {
+   "post": {
+    "tags": [
+     "open"
+    ],
+    "summary": "Rotate the refresh token. A reused old token ends the session. Browsers use the HttpOnly cookie instead of the body.",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "refresh": {
+          "type": "string"
+         }
+        },
+        "required": []
+       },
+       "example": {
+        "refresh": "{{refresh}}"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/logout": {
+   "post": {
+    "tags": [
+     "open"
+    ],
+    "summary": "End the session.",
+    "security": [],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "refresh": {
+          "type": "string"
+         }
+        },
+        "required": []
+       },
+       "example": {
+        "refresh": "{{refresh}}"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/health": {
+   "get": {
+    "tags": [
+     "open"
+    ],
+    "summary": "State of the app and of every connected service.",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me": {
+   "get": {
+    "tags": [
+     "any"
+    ],
+    "summary": "Signed-in person and business.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/me/language": {
+   "post": {
+    "tags": [
+     "any"
+    ],
+    "summary": "Save the interface language.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr",
+           "en"
+          ]
+         }
+        },
+        "required": [
+         "language"
+        ]
+       },
+       "example": {
+        "language": "ur"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/onboard": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Complete the business setup.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr",
+           "en"
+          ]
+         },
+         "ownerName": {
+          "type": "string"
+         },
+         "category": {
+          "type": "string"
+         },
+         "address": {
+          "type": "string"
+         },
+         "taxId": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name",
+         "language"
+        ]
+       },
+       "example": {
+        "name": "Karim Store",
+        "language": "ur"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/onboard/preview": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Recognise a spoken name. The recording is deleted immediately.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "audio",
+         "language"
+        ],
+        "properties": {
+         "audio": {
+          "type": "string",
+          "format": "binary"
+         },
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         },
+         "clientKey": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/catalogue": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Supported speech languages.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/samples": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Example sentences in each language.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/audio": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Start a voice command (up to 30 seconds, 5 MB). Returns 202 with an id; progress arrives over Socket.IO.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "multipart/form-data": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "audio",
+         "language"
+        ],
+        "properties": {
+         "audio": {
+          "type": "string",
+          "format": "binary"
+         },
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         },
+         "clientKey": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/text": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Start a typed command.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         },
+         "auto": {
+          "type": "boolean"
+         },
+         "clientKey": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "text",
+         "language"
+        ]
+       },
+       "example": {
+        "text": "علی نے 2000 روپے دیے",
+        "language": "ur"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/mock": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Same as text; available only in demo mode.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "text": {
+          "type": "string"
+         },
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         }
+        },
+        "required": [
+         "text",
+         "language"
+        ]
+       },
+       "example": {
+        "text": "علی نے 2000 روپے دیے",
+        "language": "ur"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/manual": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Prepare one to five actions from a form. Nothing is saved until confirmed.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         },
+         "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+           "$ref": "#/components/schemas/Action"
+          }
+         },
+         "transcript": {
+          "type": "string"
+         },
+         "revision": {
+          "type": "integer"
+         },
+         "clientKey": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "language",
+         "actions"
+        ]
+       },
+       "example": {
+        "language": "ur",
+        "actions": [
+         {
+          "type": "invoice.create",
+          "customer": "Ali",
+          "items": [
+           {
+            "name": "Tea",
+            "quantity": 2,
+            "price": 500
+           }
+          ],
+          "discount": 100
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "201": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/{id}": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Read one command.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/{id}/revise": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Correct the actions before confirming.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr"
+          ]
+         },
+         "actions": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+           "$ref": "#/components/schemas/Action"
+          }
+         },
+         "transcript": {
+          "type": "string"
+         },
+         "revision": {
+          "type": "integer"
+         },
+         "clientKey": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "language",
+         "actions"
+        ]
+       },
+       "example": {
+        "language": "ur",
+        "actions": [
+         {
+          "type": "invoice.create",
+          "customer": "Ali",
+          "items": [
+           {
+            "name": "Tea",
+            "quantity": 2,
+            "price": 500
+           }
+          ],
+          "discount": 100
+         }
+        ]
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/{id}/choose": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Choose the customer when a name matches several people.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "index": {
+          "type": "integer"
+         },
+         "customerId": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "index",
+         "customerId"
+        ]
+       },
+       "example": {
+        "index": 0,
+        "customerId": "{{customerId}}"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/{id}/choose-invoice": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Choose which open invoice a payment belongs to.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "index": {
+          "type": "integer"
+         },
+         "number": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "index",
+         "number"
+        ]
+       },
+       "example": {
+        "index": 0,
+        "number": "INV-1"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands/{id}/decision": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Confirm (runs one transaction) or cancel.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "decision": {
+          "type": "string",
+          "enum": [
+           "confirm",
+           "cancel"
+          ]
+         },
+         "revision": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "decision"
+        ]
+       },
+       "example": {
+        "decision": "confirm"
+       }
+      }
+     }
+    },
+    "responses": {
+     "202": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customers": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List customers. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/invoices": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List invoices. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/payments": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List payments. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/stock": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List stock. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/suppliers": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List suppliers. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/purchases": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List purchases. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/supplierPayments": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List supplierPayments. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/expenses": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List expenses. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/discounts": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List discounts. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/reminders": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List reminders. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/commands": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List commands. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/inventoryMovements": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List inventoryMovements. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auditLogs": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "List auditLogs. With page and limit: {rows, total, page, pages}.",
+    "parameters": [
+     {
+      "name": "page",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "customerId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "supplierId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "productId",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "category",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "archived",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/dashboard": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Dashboard figures for the current month, cached for a short time.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/analytics": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Figures, trend and insights for a period.",
+    "parameters": [
+     {
+      "name": "period",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/owner/state": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Compact state used by V4 clients.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/balances": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Open customer and supplier balances.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/search": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Search customers, invoices, products and suppliers (q).",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customers/{id}/ledger": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Customer statement with running balance.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customers/{id}/statement.pdf": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Customer statement as PDF.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/suppliers/{id}/ledger": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Supplier statement.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/invoices/{id}": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Invoice with payments and QR code when shared.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/invoices/{id}/share": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Create an expiring secret link.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/invoices/{id}/unshare": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Revoke the link immediately.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/invoices/{id}/pdf": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Invoice PDF.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/payments/{id}/pdf": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Payment receipt PDF.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/export/{kind}.{format}": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Download records as pdf or xlsx.",
+    "parameters": [
+     {
+      "name": "kind",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "format",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "period",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/backup": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Download this business as JSON.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Notification centre: low stock, overdue bills, reminders.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/alerts/read": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Mark alerts as read.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/business": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Business profile and settings.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   },
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Update profile or settings.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         },
+         "ownerName": {
+          "type": "string"
+         },
+         "category": {
+          "type": "string"
+         },
+         "address": {
+          "type": "string"
+         },
+         "taxId": {
+          "type": "string"
+         },
+         "settings": {
+          "type": "object"
+         }
+        },
+        "required": []
+       },
+       "example": {
+        "settings": {
+         "taxRate": 0
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/business/logo": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Set a PNG or JPEG logo (data URL) or null.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "logo": {
+          "type": "string",
+          "nullable": true
+         }
+        },
+        "required": [
+         "logo"
+        ]
+       },
+       "example": {
+        "logo": null
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/business/new": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Add another business to the same phone.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "name": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       },
+       "example": {
+        "name": "Second Shop"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/business/switch": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Switch to another of your businesses.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "id": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "id"
+        ]
+       },
+       "example": {
+        "id": "{{businessId}}"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/insights/ai": {
+   "post": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Local language model rewrites verified figures as a short summary.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+         "language": {
+          "type": "string",
+          "enum": [
+           "ur",
+           "pa",
+           "ps",
+           "sd",
+           "skr",
+           "en"
+          ]
+         },
+         "period": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "language",
+         "period"
+        ]
+       },
+       "example": {
+        "language": "ur",
+        "period": "month"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/services": {
+   "get": {
+    "tags": [
+     "owner"
+    ],
+    "summary": "Service monitoring.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customer": {
+   "get": {
+    "tags": [
+     "customer"
+    ],
+    "summary": "Bills, payments and notices from every shop that has this phone number.",
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customer/read": {
+   "post": {
+    "tags": [
+     "customer"
+    ],
+    "summary": "Mark notices as read.",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "required": []
+       },
+       "example": {}
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customer/invoices/{id}/pdf": {
+   "get": {
+    "tags": [
+     "customer"
+    ],
+    "summary": "Own invoice PDF.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/customer/payments/{id}/pdf": {
+   "get": {
+    "tags": [
+     "customer"
+    ],
+    "summary": "Own receipt PDF.",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/public/invoice/{token}": {
+   "get": {
+    "tags": [
+     "open"
+    ],
+    "summary": "Shared invoice by secret link.",
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/public/invoice/{token}/pdf": {
+   "get": {
+    "tags": [
+     "open"
+    ],
+    "summary": "Shared invoice PDF.",
+    "parameters": [
+     {
+      "name": "token",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "Success"
+     },
+     "default": {
+      "description": "Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "JWT"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+     "error": {
+      "type": "string",
+      "enum": [
+       "AUTH_REQUIRED",
+       "UNAUTHORIZED",
+       "FORBIDDEN",
+       "NOT_FOUND",
+       "INVOICE_NOT_FOUND",
+       "SHARE_INVALID",
+       "OTP_COOLDOWN",
+       "RATE_LIMITED",
+       "KAFKA_UNAVAILABLE",
+       "DATABASE_UNAVAILABLE",
+       "SMS_NOT_CONFIGURED",
+       "SMS_FAILED",
+       "ALREADY_DECIDED",
+       "STALE_REVISION",
+       "COMMAND_EXPIRED",
+       "CLARIFICATION_REQUIRED",
+       "STALE_RECORD",
+       "OWNER_CONFIRM_REQUIRED",
+       "OTP_EXPIRED",
+       "OTP_INVALID",
+       "OTP_RETRY",
+       "CUSTOMER_NOT_FOUND",
+       "UNSUPPORTED_OR_MISSING",
+       "INCOMPLETE",
+       "UNCLEAR_AUDIO",
+       "INVALID_AUDIO",
+       "AUDIO_REQUIRED",
+       "FFPROBE_MISSING",
+       "ASR_UNAVAILABLE",
+       "AI_UNAVAILABLE",
+       "CUSTOMER_REQUIRED",
+       "CUSTOMER_EXISTS",
+       "CUSTOMER_HAS_DUES",
+       "SUPPLIER_REQUIRED",
+       "SUPPLIER_EXISTS",
+       "PRODUCT_REQUIRED",
+       "PRODUCT_EXISTS",
+       "INVOICE_SELECTION_REQUIRED",
+       "INVOICE_CANCELLED",
+       "INVOICE_HAS_PAYMENTS",
+       "RETURN_INVALID",
+       "PAYMENT_NOT_FOUND",
+       "ALREADY_REVERSED",
+       "PAYMENT_EXCEEDS_DUE",
+       "PAYMENT_EXCEEDS_PAYABLE",
+       "NO_DUES",
+       "DISCOUNT_INVALID",
+       "AMOUNT_INVALID",
+       "INSUFFICIENT_STOCK",
+       "EXPENSE_NOT_FOUND",
+       "DUE_DATE_PAST",
+       "DATE_FUTURE",
+       "RANGE_INVALID",
+       "INVALID_CHOICE",
+       "LOGO_INVALID",
+       "VALIDATION_FAILED",
+       "PROCESSING_FAILED"
+      ]
+     },
+     "detail": {
+      "type": "object"
+     }
+    },
+    "required": [
+     "error"
+    ]
+   },
+   "Action": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "customer.add"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "phone": {
+        "type": "string",
+        "pattern": "^03\\d{9}$"
+       },
+       "address": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "name",
+       "phone"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "customer.edit"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "phone": {
+        "type": "string",
+        "pattern": "^03\\d{9}$"
+       },
+       "address": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "version": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "type",
+       "customer"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "customer.archive"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "restore": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "type",
+       "customer"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "invoice.create"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "items": {
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 80
+          },
+          "quantity": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 10000
+          },
+          "price": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 100000000
+          }
+         },
+         "required": [
+          "name",
+          "quantity",
+          "price"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "discount": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "discountPercent": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+       },
+       "taxRate": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 50
+       },
+       "dueDate": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "paid": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "customer",
+       "items"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "invoice.discount"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "percent": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+       },
+       "invoice": {
+        "type": "string",
+        "maxLength": 40
+       }
+      },
+      "required": [
+       "type",
+       "customer"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "invoice.cancel"
+        ]
+       },
+       "invoice": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "invoice",
+       "reason"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "invoice.return"
+        ]
+       },
+       "invoice": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "items": {
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 80
+          },
+          "quantity": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 100000
+          }
+         },
+         "required": [
+          "name",
+          "quantity"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       },
+       "reason": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "invoice",
+       "items"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "payment.record"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "invoice": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       },
+       "reference": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "customer",
+       "amount"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "payment.reverse"
+        ]
+       },
+       "payment": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "payment",
+       "reason"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "stock.update"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "quantity": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000
+       },
+       "price": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       }
+      },
+      "required": [
+       "type",
+       "name",
+       "quantity",
+       "price"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "stock.adjust"
+        ]
+       },
+       "product": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "quantity": {
+        "type": "integer",
+        "minimum": -100000,
+        "maximum": 100000
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "product",
+       "quantity",
+       "reason"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "product.save"
+        ]
+       },
+       "product": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "sku": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "barcode": {
+        "type": "string",
+        "maxLength": 40,
+        "pattern": "^[0-9A-Za-z-]*$"
+       },
+       "category": {
+        "type": "string",
+        "maxLength": 40
+       },
+       "purchasePrice": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000000
+       },
+       "price": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "quantity": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000
+       },
+       "lowStock": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 100000
+       },
+       "version": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "type",
+       "name",
+       "price"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "product.archive"
+        ]
+       },
+       "product": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "restore": {
+        "type": "boolean"
+       }
+      },
+      "required": [
+       "type",
+       "product"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "supplier.add"
+        ]
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "phone": {
+        "type": "string",
+        "pattern": "^03\\d{9}$"
+       },
+       "address": {
+        "type": "string",
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "name"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "supplier.edit"
+        ]
+       },
+       "supplier": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "name": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "phone": {
+        "type": "string",
+        "pattern": "^03\\d{9}$"
+       },
+       "address": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "version": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+       }
+      },
+      "required": [
+       "type",
+       "supplier"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "supplier.pay"
+        ]
+       },
+       "supplier": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "supplier",
+       "amount"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "purchase.create"
+        ]
+       },
+       "supplier": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "items": {
+        "minItems": 1,
+        "maxItems": 20,
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "name": {
+           "type": "string",
+           "minLength": 1,
+           "maxLength": 80
+          },
+          "quantity": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 100000
+          },
+          "cost": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 100000000
+          },
+          "price": {
+           "type": "integer",
+           "minimum": 0,
+           "exclusiveMinimum": true,
+           "maximum": 100000000
+          }
+         },
+         "required": [
+          "name",
+          "quantity",
+          "cost"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "paid": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "supplier",
+       "items"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "expense.add"
+        ]
+       },
+       "category": {
+        "type": "string",
+        "enum": [
+         "rent",
+         "utilities",
+         "salaries",
+         "transport",
+         "food",
+         "maintenance",
+         "supplies",
+         "marketing",
+         "other"
+        ]
+       },
+       "amount": {
+        "type": "integer",
+        "minimum": 0,
+        "exclusiveMinimum": true,
+        "maximum": 100000000
+       },
+       "note": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "method": {
+        "type": "string",
+        "enum": [
+         "cash",
+         "bank",
+         "easypaisa",
+         "jazzcash"
+        ]
+       }
+      },
+      "required": [
+       "type",
+       "category",
+       "amount"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "expense.void"
+        ]
+       },
+       "expense": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "reason": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+       }
+      },
+      "required": [
+       "type",
+       "expense",
+       "reason"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "reminder.send"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       }
+      },
+      "required": [
+       "type",
+       "customer"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "reminder.schedule"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       },
+       "date": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+       },
+       "time": {
+        "type": "string",
+        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+       }
+      },
+      "required": [
+       "type",
+       "customer",
+       "date"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.sales"
+        ]
+       },
+       "period": {
+        "type": "string",
+        "enum": [
+         "today",
+         "yesterday",
+         "week",
+         "month",
+         "year"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.expenses"
+        ]
+       },
+       "period": {
+        "type": "string",
+        "enum": [
+         "today",
+         "yesterday",
+         "week",
+         "month",
+         "year"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.profit"
+        ]
+       },
+       "period": {
+        "type": "string",
+        "enum": [
+         "today",
+         "yesterday",
+         "week",
+         "month",
+         "year"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.dues"
+        ]
+       },
+       "customer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.stock"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "type": {
+        "type": "string",
+        "enum": [
+         "report.best"
+        ]
+       }
+      },
+      "required": [
+       "type"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   }
+  }
+ }
+}

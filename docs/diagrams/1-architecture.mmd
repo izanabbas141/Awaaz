@@ -1,0 +1,17 @@
+flowchart TB
+  O[Owner browser] <-->|web and live events| A
+  C[Customer browser] <-->|web and live events| A
+  subgraph Laptop
+    A[Express API + Socket.IO<br/>port 3000]
+    M[(MongoDB replica set<br/>awaazLocal, port 27018)]
+    T{{SSH tunnel}}
+    A --> M
+    A --> T
+  end
+  subgraph EC2[AWS EC2: Docker, reachable only through the tunnel]
+    R[(Redis<br/>cache, limits)]
+    K[[Kafka<br/>events]]
+    W[FastAPI + Faster Whisper<br/>speech, INT8]
+    L[Ollama, Qwen3 4B<br/>only if rules fail]
+  end
+  T --> R & K & W & L

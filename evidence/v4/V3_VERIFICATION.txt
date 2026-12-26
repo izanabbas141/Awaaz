@@ -1,0 +1,11 @@
+Awaaz Business v3 — workspace verification
+PASS 22 Node unit/API/static-render tests (22 passed, 0 failed).
+PASS 6 tenant-isolation checks (in-memory integration infrastructure).
+PASS 2 Python ASR service contract tests (mocked faster-whisper and audio decoding).
+PASS 50 localized common text fixture commands, non-demo path, all 9 supported actions + multi-action, exact slots.
+PASS explicit last-amount correction fixtures in each of 5 languages.
+PASS alternative Punjabi script and mixed digit fixtures.
+PASS five-language voice HTTP transport scenario with injected transcripts: confirmation, invoice, payment, discount, reminder and customer inbox.
+PASS safe LLM fallback checks using stub model response; no live model inference tested.
+Parser-only benchmark: see V3_TEXT_LATENCY.json. This is not end-to-end speech latency.
+Real recordings: none available in the workspace. Real Whisper/LLM inference, AWS deployment, v3 replica set and live broker/cache, real browser interaction and security scan have not been verified in this workspace.

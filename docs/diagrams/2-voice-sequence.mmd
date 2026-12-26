@@ -1,0 +1,27 @@
+sequenceDiagram
+  actor Owner
+  participant UI as Browser
+  participant API as Express
+  participant K as Kafka
+  participant W as Whisper
+  participant P as Rules / Qwen
+  participant DB as MongoDB
+  actor Customer
+  Owner->>UI: Speaks one sentence
+  UI->>API: Audio (max 30 s)
+  API->>DB: Command: received
+  API->>K: voice.command.received
+  K->>API: pipeline consumer
+  API->>W: Audio + language
+  W-->>API: Text, confidence, model route
+  Note over API: Audio file is deleted
+  API->>P: Text
+  P-->>API: Strict actions (Zod)
+  API->>DB: Find customer, items, invoice
+  API-->>UI: Review card
+  Owner->>UI: Confirm
+  UI->>API: decision = confirm
+  API->>DB: One transaction: records, notice, audit, outbox
+  API-->>UI: Completed
+  API-->>Customer: New balance (Socket.IO)
+  API->>K: business.domain and topic events

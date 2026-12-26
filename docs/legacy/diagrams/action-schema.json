@@ -1,0 +1,219 @@
+{
+  "$ref": "#/definitions/AwaazActions",
+  "definitions": {
+    "AwaazActions": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "customer.add"
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "phone": {
+                "type": "string",
+                "pattern": "^03\\d{9}$"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "phone"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "invoice.create"
+              },
+              "customer": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+                    },
+                    "quantity": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 10000
+                    },
+                    "price": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 100000000
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "quantity",
+                    "price"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 20
+              }
+            },
+            "required": [
+              "type",
+              "customer",
+              "items"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "payment.record"
+              },
+              "customer": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+              },
+              "amount": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/1/properties/items/items/properties/price"
+              },
+              "invoice": {
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "type",
+              "customer",
+              "amount"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "stock.update"
+              },
+              "name": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+              },
+              "quantity": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 100000
+              },
+              "price": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/1/properties/items/items/properties/price"
+              }
+            },
+            "required": [
+              "type",
+              "name",
+              "quantity",
+              "price"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "reminder.send"
+              },
+              "customer": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+              }
+            },
+            "required": [
+              "type",
+              "customer"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "invoice.discount"
+              },
+              "customer": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/0/properties/name"
+              },
+              "amount": {
+                "$ref": "#/definitions/AwaazActions/items/anyOf/1/properties/items/items/properties/price"
+              },
+              "invoice": {
+                "type": "string",
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "type",
+              "customer",
+              "amount"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "report.sales"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "report.dues"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "report.best"
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 5
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}
